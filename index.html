@@ -66,7 +66,7 @@ opacity:0;translate:0 50px;transition:opacity .8s,translate .8s cubic-bezier(.2,
 .card::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--ac));box-shadow:0 0 18px var(--c,var(--ac))}
 .idx{font:500 .78rem var(--mo);color:var(--c,var(--ac));letter-spacing:.12em}
 .card h2,.card h3{font:700 clamp(1.7rem,3.8vw,2.5rem)/1.05 var(--hd);letter-spacing:-.03em;margin:.3rem 0 .5rem}
-.meta{font:400 .78rem var(--mo);color:var(--mut);margin:0 0 .3rem}.when{font:500 .8rem var(--mo);margin:0 0 1.1rem}
+.meta{font:400 .78rem var(--mo);color:var(--mut);margin:0 0 .3rem}.sum{font:400 .95rem/1.5 var(--sa,inherit);color:var(--tx,inherit);margin:0 0 .9rem;opacity:.9}.when{font:500 .8rem var(--mo);margin:0 0 1.1rem}
 dl{margin:0;display:grid;gap:.9rem}dt{font:500 .72rem var(--mo);letter-spacing:.12em;text-transform:uppercase;color:var(--c,var(--ac))}dd{margin:.15rem 0 0;font-size:.97rem;overflow-wrap:anywhere}
 .card dl>div{opacity:0;transform:translateX(-14px);transition:opacity .5s,transform .5s}.card.vis dl>div{opacity:1;transform:none}
 .card dl>div:nth-child(2){transition-delay:.15s}.card dl>div:nth-child(3){transition-delay:.3s}.card dl>div:nth-child(4){transition-delay:.45s}
@@ -167,6 +167,7 @@ footer{position:relative;z-index:2;text-align:center;padding:2rem 1rem;font:400 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>
 <script>
+var SUM={"forge-inventory":"Inventory management system","yutira-event-platform":"Event registration website","durable-agent-workflow-engine":"Workflow engine for AI agents","CreatorReach":"YouTube outreach tool","autonomous-qa-platform":"Automated testing tool","agentic-demand-forecasting-copilot":"Sales forecasting assistant","sentinel-ai-gateway":"Security firewall for AI agents","aegis-rag":"Private document chatbot"};
 var P=[
 ["Durable Agent Workflow Engine","AI agents","#7c9cff","TypeScript, PostgreSQL, OpenTelemetry","durable-agent-workflow-engine","Oct 2026 – Nov 2026",
 "AI-agent workflows call slow, costly services and wait hours for a person to approve. A plain script loses its place when it crashes and can repeat side effects.",
@@ -217,7 +218,7 @@ var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedi
 var L={"forge-inventory":["https://ams.itcoresolutions.in/","Live site (client login)"],"yutira-event-platform":["https://yutira.psgtech.ac.in/","Live site (event ended)"]};
 P=[6,5,0,7,4,3,2,1].map(function(k){return P[k]});var NE=2,ex=$("#ex");
 P.forEach(function(p,i){var s=document.createElement("section");s.id="p"+i;s.dataset.i=i;s.className="proj"+(i%2?" r":"");
-s.innerHTML='<article class="card" style="--c:'+p[2]+'">'+shot(p)+'<span class="idx">'+(i<NE?'EXPERIENCE':'PROJECT')+'</span>'+(L[p[4]]?'<span class="live">● Real-world deployment</span>':'')+'<h3>'+p[0]+'</h3><p class="meta">'+p[1]+'</p><p class="chips">'+chips(p[3])+'</p><p class="when">'+p[5]+'</p><dl><div><dt>The problem</dt><dd>'+p[6]+'</dd></div><div><dt>What I built</dt><dd>'+p[7]+'</dd></div><div><dt>My contribution</dt><dd>'+p[8]+'</dd></div><div><dt>Outcome</dt><dd>'+p[9]+'</dd></div></dl><p class="gh"><a href="https://github.com/jafersathikb48/'+p[4]+'" target="_blank" rel="noopener noreferrer" aria-label="View '+p[0]+' code on GitHub (opens in a new tab)">View code →</a>'+(L[p[4]]?'<a href="'+L[p[4]][0]+'" target="_blank" rel="noopener noreferrer" aria-label="'+p[0]+' live site (opens in a new tab)">'+L[p[4]][1]+' ↗</a>':'')+'</p></article>';
+s.innerHTML='<article class="card" style="--c:'+p[2]+'">'+shot(p)+'<span class="idx">'+(i<NE?'EXPERIENCE':'PROJECT')+'</span>'+(L[p[4]]?'<span class="live">● Real-world deployment</span>':'')+'<h3>'+p[0]+'</h3><p class="meta">'+p[1]+'</p><p class="sum">'+SUM[p[4]]+'</p><p class="chips">'+chips(p[3])+'</p><p class="when">'+p[5]+'</p><dl><div><dt>The problem</dt><dd>'+p[6]+'</dd></div><div><dt>What I built</dt><dd>'+p[7]+'</dd></div><div><dt>My contribution</dt><dd>'+p[8]+'</dd></div><div><dt>Outcome</dt><dd>'+p[9]+'</dd></div></dl><p class="gh"><a href="https://github.com/jafersathikb48/'+p[4]+'" target="_blank" rel="noopener noreferrer" aria-label="View '+p[0]+' code on GitHub (opens in a new tab)">View code →</a>'+(L[p[4]]?'<a href="'+L[p[4]][0]+'" target="_blank" rel="noopener noreferrer" aria-label="'+p[0]+' live site (opens in a new tab)">'+L[p[4]][1]+' ↗</a>':'')+'</p></article>';
 (i<NE?ex:pj).appendChild(s);var b=document.createElement("button");b.style.setProperty("--c",p[2]);b.setAttribute("aria-label",p[0]);b.onclick=function(){s.scrollIntoView()};dots.appendChild(b)});
 /* reveal, tilt, scramble */
 var CH="▮01<>/_#=+*";function scr(e){var t=e.dataset.t||(e.dataset.t=e.textContent),f=0;if(reduce)return;var id=setInterval(function(){e.textContent=t.split("").map(function(c,k){return c===" "||k<f?c:CH[(Math.random()*CH.length)|0]}).join("");f+=.7;if(f>=t.length){e.textContent=t;clearInterval(id)}},28)}
