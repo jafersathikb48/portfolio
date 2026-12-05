@@ -73,7 +73,7 @@ opacity:0;translate:0 50px;transition:opacity .8s,translate .8s cubic-bezier(.2,
 .card::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--ac));box-shadow:0 0 18px var(--c,var(--ac))}
 .idx{font:500 .78rem var(--mo);color:var(--c,var(--ac));letter-spacing:.12em}
 .card h2,.card h3{font:700 clamp(1.7rem,3.8vw,2.5rem)/1.05 var(--hd);letter-spacing:-.03em;margin:.3rem 0 .5rem}
-.meta{font:400 .78rem var(--mo);color:var(--mut);margin:0 0 .3rem}.sum{font:400 .95rem/1.5 var(--sa,inherit);color:var(--tx,inherit);margin:0 0 .9rem;opacity:.9}.when{font:500 .8rem var(--mo);margin:0 0 1.1rem}
+.org{font:500 .82rem/1.4 var(--mo);color:var(--c,var(--ac));margin:.1rem 0 .5rem}.meta{font:400 .78rem var(--mo);color:var(--mut);margin:0 0 .3rem}.sum{font:400 .95rem/1.5 var(--sa,inherit);color:var(--tx,inherit);margin:0 0 .9rem;opacity:.9}.when{font:500 .8rem var(--mo);margin:0 0 1.1rem}
 dl{margin:0;display:grid;gap:.9rem}dt{font:500 .72rem var(--mo);letter-spacing:.12em;text-transform:uppercase;color:var(--c,var(--ac))}dd{margin:.15rem 0 0;font-size:.97rem;overflow-wrap:anywhere}
 .card dl>div{opacity:0;transform:translateX(-14px);transition:opacity .5s,transform .5s}.card.vis dl>div{opacity:1;transform:none}
 .card dl>div:nth-child(2){transition-delay:.15s}.card dl>div:nth-child(3){transition-delay:.3s}.card dl>div:nth-child(4){transition-delay:.45s}
@@ -176,27 +176,27 @@ footer{position:relative;z-index:2;text-align:center;padding:2rem 1rem;font:400 
 <script>
 var SUM={"forge-inventory":"Inventory management system","yutira-event-platform":"Event registration website","durable-agent-workflow-engine":"Workflow engine for AI agents","CreatorReach":"YouTube outreach tool","autonomous-qa-platform":"Automated testing tool","agentic-demand-forecasting-copilot":"Sales forecasting assistant","sentinel-ai-gateway":"Security firewall for AI agents","aegis-rag":"Private document chatbot"};
 var P=[
-["Durable Agent Workflow Engine","AI agents","#7c9cff","TypeScript, PostgreSQL, OpenTelemetry","durable-agent-workflow-engine","Oct 2026 – Nov 2026",
+["Durable Agent Workflow Engine","AI agents","#7c9cff","TypeScript, PostgreSQL, OpenTelemetry","durable-agent-workflow-engine","2026",
 "AI-agent workflows call slow, costly services and wait hours for a person to approve. A plain script loses its place when it crashes and can repeat side effects.",
 "A Temporal-style engine that stores every step in an append-only history and resumes by replaying it, with retries, saga compensation, durable timers, human approval and a PostgreSQL task queue.",
 "I designed the replay and concurrency model, wrote five architecture decision records, and built the chaos and load scripts used to test it.",
 "A worker can die mid-workflow and another resumes from the stored history. Traces, metrics and a Grafana dashboard come with it."],
-["AegisRAG","AI / RAG","#7c9cff","Python, FastAPI, sentence-transformers","aegis-rag","Jan 2026 – Feb 2026",
+["AegisRAG","AI / RAG","#7c9cff","Python, FastAPI, sentence-transformers","aegis-rag","2026",
 "Sensitive documents shouldn’t be sent to a cloud service just to ask questions about them.",
-"A local document Q&A app. Personal data is redacted before indexing, uploads are screened for prompt injection, and answers are extracted on-device with sources.",
+"An on-device document Q&A app. Personal data is redacted before indexing, uploads are screened for prompt injection, and answers are extracted on-device with sources.",
 "I built ingestion for text, PDF, images and video, the redaction, the network guard, and a keyed audit ledger that exposes edits and truncation.",
 "Every answer shows its source passages and scores, and weak matches are flagged as low confidence."],
-["Sentinel AI Gateway","AI agents","#7c9cff","Python, FastAPI, Pydantic","sentinel-ai-gateway","Apr 2026",
+["Sentinel AI Gateway","AI agents","#7c9cff","Python, FastAPI, Pydantic","sentinel-ai-gateway","2026",
 "An autonomous agent can ask to delete files, read credentials or reach suspicious hosts, and something has to check before it does.",
 "A gateway that checks each requested action against 13 threat signatures, returns allow or block with MITRE ATLAS and NIST CSF 2.0 references, and logs every decision.",
 "I wrote the engine, signature table, API, dashboard, desktop launcher and Windows installer build.",
 "Blocked actions come back with the matching technique and control, and the dashboard shows the audit trail and block rate."],
-["Agentic Demand Forecasting Copilot","Data science","#43c6e8","Python, LightGBM, MLflow","agentic-demand-forecasting-copilot","May 2026 – Jun 2026",
+["Agentic Demand Forecasting Copilot","Data science","#43c6e8","Python, LightGBM, MLflow","agentic-demand-forecasting-copilot","2026",
 "Retailers need demand forecasts they can trust, with honest uncertainty, and a way to turn them into stock decisions.",
 "An end-to-end pipeline with leakage-safe features, rolling backtests, conformal intervals, hierarchy reconciliation, promotion uplift and an inventory simulator, plus a tool-calling agent.",
 "I built the pipeline and the agent, and added a guardrail that rejects any answer whose numbers aren’t in the tool outputs.",
 "LightGBM reached a WAPE of 0.3567 against 0.4183 for seasonal naive, and the simulated stockout rate fell from 0.79% to 0.51%."],
-["Autonomous QA Platform","Test automation","#5fe0a4","Python, Playwright, Selenium, MCP","autonomous-qa-platform","Jul 2026 – Aug 2026",
+["Autonomous QA Platform","Test automation","#5fe0a4","Python, Playwright, Selenium, MCP","autonomous-qa-platform","2026",
 "Test suites break when pages change, flaky tests waste time, and nobody wants to read hundreds of failures one by one.",
 "UI, API and accessibility suites with an AI layer: generated tests that must pass a safety check, self-healing locators, flaky-test detection, failure clustering and an MCP server.",
 "I developed and tested it, and also wrote the test strategy, test plan, test-case workbook, four bug reports and a Selenium vs Playwright comparison.",
@@ -209,11 +209,11 @@ var P=[
 ["Yutira Event Platform","Full-stack application","#ffb86b","Next.js, React, MongoDB","yutira-event-platform","Mar 2026",
 "A national technical symposium needed registration, payments, attendance and paper reviews in one place instead of spreadsheets and messages.",
 "A registration and event site with email verification, sequential YUTIRA IDs, secure login, abstract submission, and an admin dashboard with search, payment and attendance marking, and Excel export.",
-"I built the front end, API routes, authentication and admin tools for Yutira 2026 at PSG College of Technology, hosted on the college domain.",
+"Built for the client Department of Civil Engineering, PSG College of Technology. I built the front end, API routes, authentication and admin tools for Yutira 2026, hosted on the college domain.",
 "Participants registered and tracked their status themselves (242 registrations, 28 paper submissions), and organisers could search, confirm and export without hand-copying data."],
-["CreatorReach","Full-stack application","#ffb86b","Python, Streamlit, YouTube Data API","CreatorReach","Oct 2026",
+["CreatorReach","Full-stack application","#ffb86b","Python, Streamlit, YouTube Data API","CreatorReach","2026",
 "Finding creators worth contacting, and writing each message by hand, is slow.",
-"One local app that finds YouTube creators, scores them up to 180 points, drafts personal pitches with AI, sends outreach within safe limits and tracks replies in a small CRM.",
+"One app that finds YouTube creators, scores them up to 180 points, drafts personal pitches with AI, sends outreach within safe limits and tracks replies in a small CRM.",
 "I designed the scoring, the sending limits and the SQLite schema with in-place migrations, and wrote the tests and CI.",
 "Produced 5,000+ leads. Leads rank by an absolute score, so Priority A means the same thing across searches. Sending has a test button, daily cap and delay."]];
 var SH={"durable-agent-workflow-engine":[["durable-agent-workflow-engine","Workflow timeline"]],"aegis-rag":[["aegis-rag","Answer with sources"]],"sentinel-ai-gateway":[["sentinel-ai-gateway","Gateway dashboard"]],"agentic-demand-forecasting-copilot":[["agentic-demand-forecasting-copilot-forecasts","Forecasts"],["agentic-demand-forecasting-copilot-chat","Chat"]],"autonomous-qa-platform":[["autonomous-qa-platform","Quality dashboard"]],"forge-inventory":[["forge-inventory","Dashboard"]],"yutira-event-platform":[["yutira-event-platform","Home page"]],"CreatorReach":[["CreatorReach","Leads"]]};
@@ -222,10 +222,10 @@ return'<div class="shot"><div class="sbar"><i></i><i></i><i></i><span>~/projects
 function chips(t){return t.split(", ").map(function(x){return"<span>"+x+"</span>"}).join("")}
 var $=function(s){return document.querySelector(s)},root=document.documentElement,dots=$("#dots"),pj=$("#pj");
 var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(pointer:fine)").matches;
-var L={"forge-inventory":["https://ams.itcoresolutions.in/","Live site (client login)"],"yutira-event-platform":["https://yutira.psgtech.ac.in/","Live site (event ended)"]};
+var ORG={"forge-inventory":"Software Engineering Intern · IT Core Solutions","yutira-event-platform":"Freelance Full-Stack Developer · Department of Civil Engineering, PSG College of Technology"};var L={"forge-inventory":["https://ams.itcoresolutions.in/","Live site (client login)"],"yutira-event-platform":["https://yutira.psgtech.ac.in/","Live site (event ended)"]};
 P=[6,5,0,7,4,3,2,1].map(function(k){return P[k]});var NE=2,ex=$("#ex");
 P.forEach(function(p,i){var s=document.createElement("section");s.id="p"+i;s.dataset.i=i;s.className="proj"+(i%2?" r":"");
-s.innerHTML='<article class="card" style="--c:'+p[2]+'">'+shot(p)+'<span class="idx">'+(i<NE?'EXPERIENCE':'PROJECT')+'</span>'+(L[p[4]]?'<span class="live">● Real-world deployment</span>':'')+'<h3>'+p[0]+'</h3><p class="meta">'+p[1]+'</p><p class="sum">'+SUM[p[4]]+'</p><p class="chips">'+chips(p[3])+'</p><p class="when">'+p[5]+'</p><dl><div><dt>The problem</dt><dd>'+p[6]+'</dd></div><div><dt>What I built</dt><dd>'+p[7]+'</dd></div><div><dt>My contribution</dt><dd>'+p[8]+'</dd></div><div><dt>Outcome</dt><dd>'+p[9]+'</dd></div></dl><p class="gh"><a href="https://github.com/jafersathikb48/'+p[4]+'" target="_blank" rel="noopener noreferrer" aria-label="View '+p[0]+' code on GitHub (opens in a new tab)">View code →</a>'+(L[p[4]]?'<a href="'+L[p[4]][0]+'" target="_blank" rel="noopener noreferrer" aria-label="'+p[0]+' live site (opens in a new tab)">'+L[p[4]][1]+' ↗</a>':'')+'</p></article>';
+s.innerHTML='<article class="card" style="--c:'+p[2]+'">'+shot(p)+'<span class="idx">'+(i<NE?'EXPERIENCE':'PROJECT')+'</span>'+(L[p[4]]?'<span class="live">● Real-world deployment</span>':'')+'<h3>'+p[0]+'</h3>'+(ORG[p[4]]?'<p class="org">'+ORG[p[4]]+'</p>':'')+'<p class="meta">'+p[1]+'</p><p class="sum">'+SUM[p[4]]+'</p><p class="chips">'+chips(p[3])+'</p><p class="when">'+p[5]+'</p><dl><div><dt>The problem</dt><dd>'+p[6]+'</dd></div><div><dt>What I built</dt><dd>'+p[7]+'</dd></div><div><dt>My contribution</dt><dd>'+p[8]+'</dd></div><div><dt>Outcome</dt><dd>'+p[9]+'</dd></div></dl><p class="gh"><a href="https://github.com/jafersathikb48/'+p[4]+'" target="_blank" rel="noopener noreferrer" aria-label="View '+p[0]+' code on GitHub (opens in a new tab)">View code →</a>'+(L[p[4]]?'<a href="'+L[p[4]][0]+'" target="_blank" rel="noopener noreferrer" aria-label="'+p[0]+' live site (opens in a new tab)">'+L[p[4]][1]+' ↗</a>':'')+'</p></article>';
 (i<NE?ex:pj).appendChild(s);var b=document.createElement("button");b.style.setProperty("--c",p[2]);b.setAttribute("aria-label",p[0]);b.onclick=function(){s.scrollIntoView()};dots.appendChild(b)});
 /* reveal, tilt, scramble */
 var CH="▮01<>/_#=+*";function scr(e){var t=e.dataset.t||(e.dataset.t=e.textContent),f=0;if(reduce)return;var id=setInterval(function(){e.textContent=t.split("").map(function(c,k){return c===" "||k<f?c:CH[(Math.random()*CH.length)|0]}).join("");f+=.7;if(f>=t.length){e.textContent=t;clearInterval(id)}},28)}
