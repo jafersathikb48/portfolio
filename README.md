@@ -12,10 +12,6 @@ Open `index.html` in a browser, or serve the folder:
 
 Then visit http://localhost:8000.
 
-## Projects shown
-
-Forge Inventory, Yutira Event Platform, Durable Agent Workflow Engine, Agentic Demand Forecasting Copilot, Autonomous QA Platform, AegisRAG, CreatorReach and Sentinel AI Gateway. Each card links to its GitHub repository.
-
 ## Contact
 
 [LinkedIn](https://www.linkedin.com/in/jafersathikb48) · [GitHub](https://github.com/jafersathikb48) · jafersathikb48@gmail.com
