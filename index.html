@@ -236,7 +236,7 @@ addEventListener("pointermove",function(e){mx=e.clientX;my=e.clientY});
 document.querySelectorAll("a,button").forEach(function(a){a.addEventListener("pointerenter",function(){cur.classList.add("h")});a.addEventListener("pointerleave",function(){cur.classList.remove("h")})});
 addEventListener("scroll",function(){var h=root.scrollHeight-innerHeight;$("#prog").style.transform="scaleX("+(h>0?scrollY/h:0)+")"},{passive:true});
 function tick(){$("#clk").textContent="IST "+new Date().toLocaleTimeString("en-US",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true})}tick();setInterval(tick,1000);
-var tk=["Python","TypeScript","PHP","React","Next.js","FastAPI","Laravel","PostgreSQL","MySQL","MongoDB","Docker","Playwright","Selenium","LightGBM","Git"];
+var tk=["Python","TypeScript","PHP","React","Next.js","FastAPI","Laravel","PostgreSQL","MySQL","MongoDB","Docker","Playwright","Selenium","LightGBM","Time-Series Forecasting","Predictive Modelling","Git"];
 $("#mqt").innerHTML=tk.concat(tk).map(function(x){return"<span>"+x+"</span>"}).join("");
 function role(){var r=$("#rot"),w=["software products","AI systems","data pipelines","test automation"],wi=0,ci=0,del=false;if(reduce){r.textContent=w[0];return}
 (function tick(){var s=w[wi],d=del?30:70;ci+=del?-1:1;r.textContent=s.slice(0,ci);if(!del&&ci===s.length){del=true;d=1400}else if(del&&ci===0){del=false;wi=(wi+1)%w.length;d=300}setTimeout(tick,d)})()}
