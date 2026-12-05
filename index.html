@@ -193,7 +193,7 @@ var P=[
 "UI, API and accessibility suites with an AI layer: generated tests that must pass a safety check, self-healing locators, flaky-test detection, failure clustering and an MCP server.",
 "I developed and tested it, and also wrote the test strategy, test plan, test-case workbook, four bug reports and a Selenium vs Playwright comparison.",
 "19 unit and API tests and 10 UI tests passed, a 78.3% mutation score on its utility module, and Playwright ran login and checkout in 3.65 s against 4.96 s for Selenium."],
-["Forge Inventory","Client application","#ffb86b","PHP, Laravel","forge-inventory","Dec 2025 – Mar 2026",
+["Forge Inventory","Client application","#ffb86b","PHP, Laravel, MySQL","forge-inventory","Dec 2025 – Mar 2026",
 "A manufacturer needs to know whether an order can be fulfilled before accepting it, without two orders overselling the same material.",
 "An order and inventory system that expands each product’s bill of materials into raw materials and deducts stock in one locked transaction, with a stock log, roles, nightly PDF reports and notifications.",
 "Built for the client IT Core Solutions. I wrote the BOM and stock logic, the three-role permission model, reports and owner-transfer rules, and deployed it on the client’s hosting.",
@@ -202,12 +202,12 @@ var P=[
 "A national technical symposium needed registration, payments, attendance and paper reviews in one place instead of spreadsheets and messages.",
 "A registration and event site with email verification, sequential YUTIRA IDs, secure login, abstract submission, and an admin dashboard with search, payment and attendance marking, and Excel export.",
 "I built the front end, API routes, authentication and admin tools for Yutira 2026 at PSG College of Technology, hosted on the college domain.",
-"Participants registered and tracked their status themselves, and organisers could search, confirm and export without hand-copying data."],
+"Participants registered and tracked their status themselves (242 registrations, 28 paper submissions), and organisers could search, confirm and export without hand-copying data."],
 ["CreatorReach","Full-stack application","#ffb86b","Python, Streamlit, YouTube Data API","CreatorReach","Oct 2026",
 "Finding creators worth contacting, and writing each message by hand, is slow.",
 "One local app that finds YouTube creators, scores them up to 180 points, drafts personal pitches with AI, sends outreach within safe limits and tracks replies in a small CRM.",
 "I designed the scoring, the sending limits and the SQLite schema with in-place migrations, and wrote the tests and CI.",
-"Leads rank by an absolute score, so Priority A means the same thing across searches. Sending has a test button, daily cap and delay."]];
+"Produced 5,000+ leads. Leads rank by an absolute score, so Priority A means the same thing across searches. Sending has a test button, daily cap and delay."]];
 var SH={"durable-agent-workflow-engine":[["durable-agent-workflow-engine","Workflow timeline"]],"aegis-rag":[["aegis-rag","Answer with sources"]],"sentinel-ai-gateway":[["sentinel-ai-gateway","Gateway dashboard"]],"agentic-demand-forecasting-copilot":[["agentic-demand-forecasting-copilot-forecasts","Forecasts"],["agentic-demand-forecasting-copilot-chat","Chat"]],"autonomous-qa-platform":[["autonomous-qa-platform","Quality dashboard"]],"forge-inventory":[["forge-inventory","Dashboard"]],"yutira-event-platform":[["yutira-event-platform","Home page"]],"CreatorReach":[["CreatorReach","Leads"]]};
 function shot(p){var a=SH[p[4]];if(!a)return"";var t=a.length>1?'<span class="stabs">'+a.map(function(x,k){return'<button type="button" class="stab'+(k?'':' on')+'" data-k="'+k+'">'+x[1]+'</button>'}).join("")+'</span>':"";
 return'<div class="shot"><div class="sbar"><i></i><i></i><i></i><span>~/projects/'+p[4]+'</span>'+t+'</div><button type="button" class="sv" aria-label="Enlarge screenshot of '+p[0]+'">'+a.map(function(x,k){return'<img src="assets/shots/'+x[0]+'.webp" alt="Screenshot of '+p[0]+': '+x[1]+'" data-cap="'+p[0]+' · '+x[1]+'" width="1600" height="900" loading="lazy" decoding="async" class="'+(k?'':'on')+'">'}).join("")+'</button></div>'}
