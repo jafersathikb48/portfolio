@@ -261,7 +261,7 @@ if(fine&&!reduce)document.querySelectorAll(".btn").forEach(function(b){b.addEven
 /* boot */
 var boot=$("#boot"),fin=false,seen=false;try{seen=!!sessionStorage.getItem("seen")}catch(e){}
 function done(inst){if(fin)return;fin=true;try{sessionStorage.setItem("seen","1")}catch(e){}document.body.classList.add("go");role();scr($("#h1"));if(inst){boot.style.display="none";return}boot.classList.add("out");setTimeout(function(){boot.style.display="none"},1100)}
-if(reduce||seen)done(true);else{var cm="./launch portfolio",ci2=0,cd=$("#cmd"),pc=$("#pc"),bi=$("#bi");
+if(reduce||seen)done(true);else{var cm="./initialize --portfolio",ci2=0,cd=$("#cmd"),pc=$("#pc"),bi=$("#bi");
 (function ty(){if(fin)return;cd.textContent=cm.slice(0,++ci2);if(ci2<cm.length)setTimeout(ty,38);else setTimeout(run,160)})();
 function run(){var t0=performance.now(),D=1900;(function f(t){if(fin)return;var k=Math.min((t-t0)/D,1),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,v=Math.round(e*100);pc.textContent=v;bi.style.width=v+"%";if(k<1)requestAnimationFrame(f);else setTimeout(done,350)})(t0)}}
 /* ===== 3D scene ===== */
