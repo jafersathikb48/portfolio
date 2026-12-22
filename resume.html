@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résumé · Jafer Sathik B</title>
+<meta name="description" content="Résumé of Jafer Sathik B: software engineer with experience in backend systems, data and ML pipelines, and test automation.">
+<link rel="canonical" href="https://jafersathikb48.github.io/portfolio/resume.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@page{size:A4;margin:10mm 12mm}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f2ef;color:#16191d;font:400 9pt/1.36 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.page{max-width:210mm;margin:24px auto;background:#fff;padding:12mm 13mm;box-shadow:0 2px 20px rgba(0,0,0,.08)}
+a{color:#0b5f58;text-decoration:none}
+h1{font-size:21pt;letter-spacing:-.02em;margin:0;line-height:1.1}
+.role{margin:.15rem 0 .35rem;font-size:10.5pt;color:#3d434b}
+.contact{display:flex;flex-wrap:wrap;gap:.2rem 1rem;font-size:9pt;color:#3d434b}
+h2{font-size:8.6pt;letter-spacing:.12em;text-transform:uppercase;color:#0b5f58;margin:8pt 0 3pt;padding-bottom:1.5pt;border-bottom:1px solid #dcdcd8}
+.item{margin-bottom:4pt;break-inside:avoid}
+.row{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.row b{font-weight:650}
+.row span{color:#5c636d;font-size:8.8pt;white-space:nowrap}
+.sub{color:#3d434b;font-style:italic;font-size:9pt}
+ul{margin:2pt 0 0;padding-left:12pt}
+li{margin:.5pt 0}
+.skills{display:grid;grid-template-columns:24mm 1fr;gap:1.5pt 8pt;font-size:8.8pt}
+.skills b{font-weight:600}
+p{margin:2pt 0}
+.bar{max-width:210mm;margin:16px auto 0;display:flex;gap:1rem;font:500 14px system-ui,sans-serif}
+@media screen{.page a{text-decoration:underline;text-underline-offset:2px}.contact{gap:.2rem .6rem}.contact a,.contact span{display:inline-block;padding:6px 4px;min-height:24px}}
+@media print{body{background:#fff}.page{margin:0;padding:0;box-shadow:none;max-width:none}.bar{display:none}}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Résumé actions"><a href="./">← Portfolio</a><a href="resume.pdf" download="Jafer-Sathik-B-Resume.pdf">Download PDF</a></nav>
+<main class="page">
+<header>
+  <h1>Jafer Sathik B</h1>
+  <p class="role">Software Engineer · backend systems, data and ML pipelines, test automation</p>
+  <p class="contact"><span>Coimbatore, Tamil Nadu, India</span><a href="mailto:jafersathikb48@gmail.com">jafersathikb48@gmail.com</a><a href="https://www.linkedin.com/in/jafersathikb48">linkedin.com/in/jafersathikb48</a><a href="https://github.com/jafersathikb48">github.com/jafersathikb48</a><a href="https://jafersathikb48.github.io/portfolio/">jafersathikb48.github.io/portfolio</a></p>
+</header>
+
+<h2>Experience</h2>
+<div class="item">
+  <div class="row"><b>Software Engineering Intern · IT Core Solutions</b><span>Dec 2025 – Mar 2026</span></div>
+  <p class="sub">Order and inventory management system · PHP, Laravel, MySQL</p>
+  <ul>
+    <li>Built and deployed the client's order and inventory system on their hosting; orders are blocked, warned or placed from live stock.</li>
+    <li>Expanded each product's bill of materials into raw materials and deducted stock in one locked transaction, so concurrent orders cannot oversell.</li>
+    <li>Implemented a three-role permission model, owner-transfer rules, a stock log for every movement, nightly PDF reports and Telegram alerts.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><b>Freelance Full-Stack Developer · Dept. of Civil Engineering, PSG College of Technology</b><span>Mar 2026</span></div>
+  <p class="sub">Yutira 2026 national symposium platform · Next.js, React, MongoDB</p>
+  <ul>
+    <li>Built the registration and event platform, hosted on the college domain; it handled 242 registrations and 28 paper submissions.</li>
+    <li>Delivered email verification, sequential participant IDs, abstract submission and an admin dashboard for payments, attendance, review and Excel export.</li>
+  </ul>
+</div>
+
+<h2>Selected projects</h2>
+<div class="item">
+  <div class="row"><b>Durable Agent Workflow Engine</b><span>TypeScript, PostgreSQL, OpenTelemetry</span></div>
+  <ul><li>Temporal-style engine with event-sourced history and deterministic replay; a PostgreSQL task queue (SKIP LOCKED, leases, leader election) lets another worker resume when one dies. Saga compensation, durable timers, human approval, traces and metrics.</li></ul>
+</div>
+<div class="item">
+  <div class="row"><b>Agentic Demand Forecasting Copilot</b><span>Python, LightGBM, MLflow, FastAPI</span></div>
+  <ul><li>Forecasts 450 real Walmart M5 series: LightGBM WAPE 0.447 vs 0.492 for seasonal naive over 7 rolling folds; conformal intervals covered 91.8% at a 90% target. Tool-calling agent rejects answers with ungrounded numbers.</li></ul>
+</div>
+<div class="item">
+  <div class="row"><b>Autonomous QA Platform</b><span>Python, pytest, Playwright, Selenium, MCP</span></div>
+  <ul><li>UI, API and accessibility suites against live sites, plus generated tests validated against the live API, self-healing locators, flaky-test detection and failure clustering. 78.3% mutation score on the utility module; test strategy, plan and bug reports.</li></ul>
+</div>
+<div class="item">
+  <div class="row"><b>AegisRAG</b><span>Python, FastAPI, sentence-transformers</span></div>
+  <ul><li>On-device document Q&amp;A with PII redaction before indexing, prompt-injection screening, answers with sources and an HMAC-chained audit log.</li></ul>
+</div>
+<div class="item">
+  <div class="row"><b>Sentinel AI Gateway · CreatorReach</b><span>Python, FastAPI, Streamlit, SQLite</span></div>
+  <ul><li>Gateway that blocks risky AI-agent actions against 14 threat signatures with MITRE ATLAS and NIST CSF 2.0 references; creator outreach app with lead scoring, AI pitches and rate-limited sending (5,000+ leads collected).</li></ul>
+</div>
+
+<h2>Open source</h2>
+<ul>
+  <li>Merged: <a href="https://github.com/mdn/content/pull/46869">mdn/content #46869</a> (Vibration API example fix), <a href="https://github.com/chrisbottin/xml-parser/pull/79">chrisbottin/xml-parser #79</a> (removed quadratic prefix checks during parsing).</li>
+  <li>In review: <a href="https://github.com/usebruno/bruno/pull/10097">usebruno/bruno #10097</a>, <a href="https://github.com/grafana/grafana/pull/141065">grafana/grafana #141065</a>.</li>
+</ul>
+
+<h2>Skills</h2>
+<div class="skills">
+  <b>Languages</b><span>Python, TypeScript, JavaScript, PHP, SQL</span>
+  <b>Backend &amp; web</b><span>FastAPI, Node.js, Next.js, React, Laravel</span>
+  <b>Data &amp; ML</b><span>pandas, scikit-learn, LightGBM, statsmodels, PyTorch, MLflow</span>
+  <b>Databases</b><span>PostgreSQL, MySQL, MongoDB, SQLite</span>
+  <b>Testing</b><span>pytest, Playwright, Selenium, Vitest, PHPUnit</span>
+  <b>Delivery</b><span>Docker, GitHub Actions, OpenTelemetry, Prometheus, Grafana</span>
+</div>
+
+<h2>Education</h2>
+<div class="item"><div class="row"><b>B.Tech, Information Technology · PSG College of Technology, Coimbatore</b></div></div>
+<div class="item"><div class="row"><b>Diploma, Civil Engineering · Al-Ameen Polytechnic College, Erode</b></div></div>
+
+<h2>Leadership</h2>
+<ul>
+  <li>Panel Head Coordinator, final-year B.Tech IT project reviews, PSG College of Technology.</li>
+  <li>IEEE Students Chapter, PSG Tech: led promotional video strategy for Srishti, the national-level technical symposium.</li>
+  <li>Niral Thiruvizha 3.0: idea pitch selected among the top 1,000 under TNSDC Naan Mudhalvan.</li>
+</ul>
+</main>
+</body>
+</html>
