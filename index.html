@@ -114,7 +114,7 @@
 
 <section class="sec" id="work" aria-labelledby="work-title">
   <div class="wrap">
-    <header class="sec-head"><p class="kicker">Selected projects</p><h2 id="work-title">Systems I designed, tested and documented</h2><p class="sub">Every number below comes from the project's own README and can be reproduced from its repository.</p></header>
+    <header class="sec-head"><p class="kicker">Selected projects</p><h2 id="work-title">Things I've built on my own</h2><p class="sub">The numbers below come from each project's README, and you can reproduce them from the repo.</p></header>
 
     <div class="grid">
       <article class="card">
@@ -141,7 +141,7 @@
           <p class="outcome">Forecasts real Walmart M5 sales across 450 series. LightGBM reached a WAPE of 0.447 against 0.492 for seasonal naive over 7 rolling folds.</p>
           <ul class="pts">
             <li>Leakage-safe features, conformal intervals (90% target, 91.8% covered) and MinT reconciliation, which beat bottom-up at every level.</li>
-            <li>Inventory simulator turns forecasts into reorder decisions, and the trade-offs are reported honestly.</li>
+            <li>An inventory simulator turns the forecasts into reorder decisions; the LightGBM policy held about 10% less stock but ran out more often.</li>
             <li>Tool-calling agent whose guardrail rejects any answer with numbers that are not in the tool outputs.</li>
           </ul>
           <p class="stack">Python · LightGBM · statsmodels · MLflow · FastAPI · Streamlit</p>
@@ -201,7 +201,7 @@
       </li>
       <li>
         <a href="https://github.com/jafersathikb48/smart-medical-equipment-management" rel="noopener"><span class="m-name">Smart Medical Equipment Management</span><span class="pill">In progress</span><span class="arr" aria-hidden="true">→</span></a>
-        <p>Hospital equipment maintenance on Power Platform: Dataverse schema, a canvas app, ten Power Automate flows and Power BI KPIs, checked by 198 automated tests.</p>
+        <p>Hospital equipment maintenance on Power Platform: Dataverse schema, a canvas app, ten Power Automate flows and Power BI KPIs, checked by 210 automated tests.</p>
         <p class="stack">Power Apps · Power Automate · Dataverse · Power BI · Python</p>
       </li>
     </ul>
@@ -224,9 +224,9 @@
   <div class="wrap">
     <header class="sec-head"><p class="kicker">How I work</p><h2 id="how-title">Understand → build → ship</h2></header>
     <ol class="steps">
-      <li><span class="n">01</span><h3>Understand</h3><p>I start from the real problem and the people who have it, and write down the trade-offs before the code, as architecture decision records where it matters.</p></li>
+      <li><span class="n">01</span><h3>Understand</h3><p>I start from the actual problem and the people who have it, and write down the trade-offs before writing code (as architecture decision records when it matters).</p></li>
       <li><span class="n">02</span><h3>Build</h3><p>Working software across backend, data and interface, tested as I go: unit, API and UI suites, rolling backtests, chaos and mutation tests.</p></li>
-      <li><span class="n">03</span><h3>Ship</h3><p>Packaged so others can run it: CI on every push, Docker Compose, a Windows installer, and READMEs that state the limitations honestly.</p></li>
+      <li><span class="n">03</span><h3>Ship</h3><p>Packaged so other people can run it: CI on every push, Docker Compose, a Windows installer, and READMEs that say what doesn't work yet.</p></li>
     </ol>
   </div>
 </section>
@@ -235,7 +235,7 @@
   <div class="wrap about">
     <div>
       <header class="sec-head"><p class="kicker">About</p><h2 id="about-title">Background</h2></header>
-      <p class="sub">I moved into software after a diploma in civil engineering. I enjoy the whole path from a vague problem to software that people use, and I document what I build so others can run it.</p>
+      <p class="sub">I moved into software after a diploma in civil engineering. What I enjoy most is going from a vague problem to something people actually use, and I write things down so others can run what I build.</p>
       <h3 class="h-sm">Education</h3>
       <ul class="plain">
         <li><strong>B.Tech, Information Technology</strong><span>PSG College of Technology, Coimbatore</span></li>

@@ -2,19 +2,11 @@
 
 **Live site: https://jafersathikb48.github.io/portfolio/**
 
-My portfolio: experience, selected projects, open-source contributions and a one-page résumé.
+My portfolio site: experience, a few projects, open-source contributions and a one-page résumé.
 
-It is a static site with no build step and no third-party requests or trackers:
+It's a static site with no build step, no third-party requests and no trackers. `index.html` is the page, `resume.html` is the résumé and `resume.pdf` is printed from it. `assets/site.css` holds the styles (light and dark themes) and `assets/site.js` handles the theme toggle and the WebGL shape in the hero. Project screenshots live in `assets/work/` as WebP at 640 and 1200 px.
 
-| Path | What it is |
-|---|---|
-| `index.html` | The portfolio page |
-| `resume.html`, `resume.pdf` | The résumé, as a web page and as the PDF printed from it |
-| `assets/site.css`, `assets/site.js` | Styles (light and dark themes) and a small script: theme toggle and the hero's WebGL shape |
-| `assets/work/` | Project screenshots as WebP, in 640 and 1200 px widths |
-| `og-image.png`, `favicon.svg`, `sitemap.xml` | Link preview image, icon and sitemap |
-
-The hero shape is drawn with plain WebGL (no library). A static SVG shows first; the 3D starts on the first interaction, pauses when off screen, and stays still when the visitor prefers reduced motion.
+The hero shape is plain WebGL, no library. A static SVG shows first; the 3D version starts on the first interaction, pauses when it's off screen, and stays still if you prefer reduced motion.
 
 ## Run locally
 
