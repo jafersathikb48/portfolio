@@ -1,191 +1,215 @@
 (function () {
   "use strict";
   var root = document.documentElement;
-  var darkMq = matchMedia("(prefers-color-scheme: dark)");
-  var reduceMq = matchMedia("(prefers-reduced-motion: reduce)");
-  var onTheme = [];
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = matchMedia("(pointer: fine)").matches;
+  if (!reduce) root.classList.add("motion");
 
-  /* Theme toggle: follows the system until the visitor picks one. */
-  function isDark() {
-    var t = root.dataset.theme;
-    return t ? t === "dark" : darkMq.matches;
+  var bar = document.querySelector(".bar");
+  var stops = ["top", "understand", "build", "ship", "contact"].map(function (id) { return document.getElementById(id); });
+  var navLinks = document.querySelectorAll(".nav a");
+  var chap = document.getElementById("chap"), chapN = chap.querySelector(".chap-n"), chapBar = chap.querySelector("i");
+  var active = 0, onScroll = [];
+
+  /* Which part of the page is in the middle of the screen, and how far through it we are. */
+  function where() {
+    var mid = innerHeight * 0.45, idx = 0;
+    for (var i = 0; i < stops.length; i++) if (stops[i].getBoundingClientRect().top <= mid) idx = i;
+    var r = stops[idx].getBoundingClientRect();
+    return { i: idx, p: Math.min(Math.max((mid - r.top) / Math.max(r.height, 1), 0), 1) };
   }
-  function themeChanged() { onTheme.forEach(function (f) { f(); }); }
-  var tb = document.getElementById("theme");
-  function label() { tb.setAttribute("aria-label", isDark() ? "Switch to light theme" : "Switch to dark theme"); }
-  label();
-  tb.addEventListener("click", function () {
-    var next = isDark() ? "light" : "dark";
-    root.dataset.theme = next;
-    try { localStorage.setItem("theme", next); } catch (e) {}
-    label(); themeChanged();
-  });
-  darkMq.addEventListener("change", function () { label(); themeChanged(); });
+  function scrolled() {
+    bar.classList.toggle("solid", scrollY > 10);
+    var w = where();
+    if (w.i !== active) {
+      active = w.i;
+      navLinks.forEach(function (a, k) { a.classList.toggle("on", k === active - 1); });
+    }
+    var inChapter = active >= 1 && active <= 3;
+    chap.classList.toggle("show", inChapter);
+    if (inChapter) { chapN.textContent = "0" + active; chapBar.style.transform = "scaleX(" + w.p.toFixed(3) + ")"; }
+    onScroll.forEach(function (f) { f(); });
+  }
+  var sq = false;
+  addEventListener("scroll", function () { if (!sq) { sq = true; requestAnimationFrame(function () { sq = false; scrolled(); }); } }, { passive: true });
+  scrolled();
 
-  /* Header border once the page scrolls. */
-  var top = document.querySelector(".top");
-  function sc() { top.classList.toggle("scrolled", scrollY > 8); }
-  addEventListener("scroll", sc, { passive: true }); sc();
+  /* Scroll reveals, staggered inside each group. */
+  if (!reduce && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    [".ch-n", ".ch-head > div", ".u-grid > .panel", ".work-copy", ".work-shot", ".sub-h", ".also > li", ".tools > div", ".prod > .job", ".prs > li", ".contact .wrap > *"].forEach(function (sel) {
+      document.querySelectorAll(sel).forEach(function (el) {
+        var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+        el.style.setProperty("--d", Math.min(i, 6) * 0.07 + "s");
+        el.classList.add("rv"); io.observe(el);
+      });
+    });
 
-  /* Hero: a small faceted solid in raw WebGL that tilts toward the pointer. */
-  function hero() {
-    var box = document.querySelector(".hero-art");
-    var cv = document.getElementById("gl");
-    if (!box || !cv) return;
-    var gl = cv.getContext("webgl", { antialias: true, alpha: true, premultipliedAlpha: true });
+    /* Count the numbers up when they come into view. */
+    var co = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        co.unobserve(e.target);
+        var el = e.target, n = +el.dataset.count, t0 = 0;
+        (function f(t) {
+          if (!t0) t0 = t;
+          var k = Math.min((t - t0) / 1300, 1);
+          el.textContent = Math.round(n * (1 - Math.pow(1 - k, 4)));
+          if (k < 1) requestAnimationFrame(f);
+        })(performance.now());
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll("[data-count]").forEach(function (el) { co.observe(el); });
+  }
+
+  /* Hover: screenshots tilt toward the pointer with a glow, buttons lean in. */
+  if (fine && !reduce) {
+    document.querySelectorAll(".work-shot").forEach(function (s) {
+      s.addEventListener("pointermove", function (e) {
+        var r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        s.style.setProperty("--ry", ((x - 0.5) * 8).toFixed(2) + "deg");
+        s.style.setProperty("--rx", (-(y - 0.5) * 8).toFixed(2) + "deg");
+        s.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
+        s.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+      });
+      s.addEventListener("pointerleave", function () { s.style.setProperty("--rx", "0deg"); s.style.setProperty("--ry", "0deg"); });
+    });
+    document.querySelectorAll(".btn").forEach(function (b) {
+      b.addEventListener("pointermove", function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.setProperty("--mx", ((e.clientX - r.left - r.width / 2) * 0.2).toFixed(1) + "px");
+        b.style.setProperty("--my", ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + "px");
+      });
+      b.addEventListener("pointerleave", function () { b.style.setProperty("--mx", "0px"); b.style.setProperty("--my", "0px"); });
+    });
+  }
+
+  /* The particle field. Every point has a place in four shapes, one per part
+     of the page: a loose cloud (top), a sphere (understand), a cube lattice
+     (build) and a ring (ship). Scrolling moves the points between them. */
+  function field() {
+    var cv = document.getElementById("field");
+    var gl = cv.getContext("webgl", { antialias: false, alpha: true, premultipliedAlpha: true });
     if (!gl) return;
-
-    var t = (1 + Math.sqrt(5)) / 2;
-    function nz(v) { var l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; }
-    var V = [[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]].map(nz);
-    var F = [[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
-    var tris = [];
-    F.forEach(function (f) {
-      tris.push([V[f[0]], V[f[1]], V[f[2]]]);
-    });
-    var pos = [], nor = [];
-    tris.forEach(function (tr) {
-      var u = [tr[1][0]-tr[0][0], tr[1][1]-tr[0][1], tr[1][2]-tr[0][2]];
-      var w = [tr[2][0]-tr[0][0], tr[2][1]-tr[0][1], tr[2][2]-tr[0][2]];
-      var n = nz([u[1]*w[2]-u[2]*w[1], u[2]*w[0]-u[0]*w[2], u[0]*w[1]-u[1]*w[0]]);
-      tr.forEach(function (p) { pos.push(p[0], p[1], p[2]); nor.push(n[0], n[1], n[2]); });
-    });
-    var edges = [], seen = {};
-    F.forEach(function (f) {
-      for (var i = 0; i < 3; i++) {
-        var a = f[i], b = f[(i + 1) % 3], k = a < b ? a + "-" + b : b + "-" + a;
-        if (seen[k]) continue; seen[k] = 1;
-        var s = 1.5;
-        edges.push(V[a][0]*s, V[a][1]*s, V[a][2]*s, V[b][0]*s, V[b][1]*s, V[b][2]*s);
-      }
-    });
-
-    function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
-    function prog(vs, fs) {
-      var p = gl.createProgram();
-      gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
-      gl.linkProgram(p);
-      return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null;
+    var small = innerWidth < 760, N = small ? 4200 : 9000;
+    var A = [new Float32Array(N * 3), new Float32Array(N * 3), new Float32Array(N * 3), new Float32Array(N * 3)], R = new Float32Array(N);
+    var GA = Math.PI * (3 - Math.sqrt(5)), G = 8;
+    function rnd() { return Math.random() * 2 - 1; }
+    for (var i = 0; i < N; i++) {
+      var o = i * 3, r = Math.random();
+      R[i] = r;
+      /* cloud */
+      var arm = i % 3, d = 0.25 + Math.pow(Math.random(), 0.8) * 2.1, u = arm * 2.094 + d * 1.9 + rnd() * 0.45;
+      var gy = rnd() * 0.12 * (2.4 - d), gz = Math.sin(u) * d;
+      A[0][o] = Math.cos(u) * d; A[0][o+1] = gy * 0.5 + gz * 0.86; A[0][o+2] = gz * 0.5 - gy * 0.86;
+      /* sphere (Fibonacci) */
+      var y = 1 - (i / (N - 1)) * 2, rad = Math.sqrt(1 - y * y), th = GA * i, s = 1.55 + rnd() * 0.025;
+      A[1][o] = Math.cos(th) * rad * s; A[1][o+1] = y * s; A[1][o+2] = Math.sin(th) * rad * s;
+      /* cube lattice: points on grid lines of the cube faces */
+      var f = (Math.random() * 6) | 0, a = Math.round(rnd() * G) / G, b = rnd(), q = 1.15;
+      if (Math.random() < 0.5) { var t = a; a = b; b = t; }
+      var p3 = f < 2 ? [f ? 1 : -1, a, b] : f < 4 ? [a, f === 3 ? 1 : -1, b] : [a, b, f === 5 ? 1 : -1];
+      A[2][o] = p3[0] * q; A[2][o+1] = p3[1] * q; A[2][o+2] = p3[2] * q;
+      /* ring */
+      var ang = Math.random() * 6.2832, tub = Math.random() * 6.2832, rr = 0.16 + Math.random() * 0.16;
+      var tx0 = (1.7 + rr * Math.cos(tub)) * Math.cos(ang), ty0 = rr * Math.sin(tub), tz0 = (1.7 + rr * Math.cos(tub)) * Math.sin(ang);
+      A[3][o] = tx0; A[3][o+1] = ty0 * 0.9 + tz0 * 0.42; A[3][o+2] = tz0 * 0.9 - ty0 * 0.42;
     }
-    var solid = prog(
-      "attribute vec3 p;attribute vec3 n;uniform mat4 M;uniform mat4 P;varying vec3 vn;void main(){vn=(M*vec4(n,0.)).xyz;gl_Position=P*M*vec4(p,1.);}",
-      "precision mediump float;varying vec3 vn;uniform vec3 A;uniform vec3 B;void main(){vec3 n=normalize(vn);float d=max(dot(n,normalize(vec3(-.4,.7,.6))),0.);float r=pow(1.-abs(n.z),2.2);vec3 c=mix(B,A,.18+.62*d)+A*r*.45;gl_FragColor=vec4(c,1.);}"
-    );
-    var line = prog(
-      "attribute vec3 p;uniform mat4 M;uniform mat4 P;void main(){gl_Position=P*M*vec4(p,1.);}",
-      "precision mediump float;uniform vec4 C;void main(){gl_FragColor=C;}"
-    );
-    if (!solid || !line) return;
 
-    function buf(arr) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.STATIC_DRAW); return b; }
-    var bp = buf(pos), bn = buf(nor), be = buf(edges);
-    var loc = {
-      sp: gl.getAttribLocation(solid, "p"), sn: gl.getAttribLocation(solid, "n"),
-      sM: gl.getUniformLocation(solid, "M"), sP: gl.getUniformLocation(solid, "P"),
-      sA: gl.getUniformLocation(solid, "A"), sB: gl.getUniformLocation(solid, "B"),
-      lp: gl.getAttribLocation(line, "p"), lM: gl.getUniformLocation(line, "M"),
-      lP: gl.getUniformLocation(line, "P"), lC: gl.getUniformLocation(line, "C")
-    };
-
-    function hex(h) { h = h.trim().replace("#", ""); return [parseInt(h.slice(0,2),16)/255, parseInt(h.slice(2,4),16)/255, parseInt(h.slice(4,6),16)/255]; }
-    var A, B, LA;
-    function colors() {
-      var cs = getComputedStyle(root);
-      A = hex(cs.getPropertyValue("--ac"));
-      B = isDark() ? [0.09, 0.105, 0.125] : [0.93, 0.94, 0.935];
-      LA = isDark() ? 0.35 : 0.45;
+    var vs = "precision highp float;attribute vec3 a0;attribute vec3 a1;attribute vec3 a2;attribute vec3 a3;attribute float r;" +
+      "uniform mat4 M;uniform mat4 P;uniform float S;uniform float T;uniform float D;uniform float Z;varying float vr;varying float vy;" +
+      "float k(float x){x=clamp(x,0.,1.);return x*x*(3.-2.*x);}" +
+      "void main(){float s0=k((S-r*.35)*1.6),s1=k((S-1.-r*.35)*1.6),s2=k((S-2.-r*.35)*1.6);" +
+      "vec3 p=mix(mix(mix(a0,a1,s0),a2,s1),a3,s2);" +
+      "p+=.035*vec3(sin(T*.7+r*40.),cos(T*.6+r*31.),sin(T*.5+r*23.));" +
+      "vec4 w=M*vec4(p,1.);gl_Position=P*w;gl_PointSize=Z*D*(1.+r*1.2)/-w.z;vr=r;vy=p.y;}";
+    var fs = "precision highp float;varying float vr;varying float vy;uniform float L;" +
+      "void main(){vec2 c=gl_PointCoord-.5;float d=dot(c,c);if(d>.25)discard;float a=smoothstep(.25,.0,d);" +
+      "vec3 col=mix(vec3(.784,1.,.302),vec3(.361,.882,1.),clamp(vy*.35+.5+(vr-.5)*.6,0.,1.));gl_FragColor=vec4(col*a*L,a*L);}";
+    function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+    var pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    function attr(name, data, size) {
+      var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      var l = gl.getAttribLocation(pr, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, 0, 0);
     }
-    colors();
+    attr("a0", A[0], 3); attr("a1", A[1], 3); attr("a2", A[2], 3); attr("a3", A[3], 3); attr("r", R, 1);
+    var U = {}; ["M", "P", "S", "T", "D", "Z", "L"].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
 
-    function persp(f, asp, n, fa) {
-      var t = 1 / Math.tan(f / 2), nf = 1 / (n - fa);
-      return [t/asp,0,0,0, 0,t,0,0, 0,0,(fa+n)*nf,-1, 0,0,2*fa*n*nf,0];
-    }
     function mul(a, b) {
       var o = new Array(16);
-      for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) {
-        o[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
-      }
+      for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) o[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
       return o;
     }
-    function rotX(a) { var c = Math.cos(a), s = Math.sin(a); return [1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]; }
-    function rotY(a) { var c = Math.cos(a), s = Math.sin(a); return [c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]; }
-    var P = [];
+    function rx(a) { var c = Math.cos(a), s = Math.sin(a); return [1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]; }
+    function ry(a) { var c = Math.cos(a), s = Math.sin(a); return [c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]; }
+    function tr(x, y, z) { return [1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1]; }
+    var P, dpr;
     function size() {
-      var d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
-      cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+      dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 2);
+      cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr);
       gl.viewport(0, 0, cv.width, cv.height);
-      var proj = persp(0.62, w / Math.max(h, 1), 0.1, 50);
-      P = mul(proj, [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,-6.2,1]);
+      var f = 1 / Math.tan(0.42), asp = innerWidth / innerHeight, n = 0.1, fa = 60, k = 1 / (n - fa);
+      P = [f/asp,0,0,0, 0,f,0,0, 0,0,(fa+n)*k,-1, 0,0,2*fa*n*k,0];
     }
     size();
 
-    gl.enable(gl.DEPTH_TEST);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-
-    var yaw = 0.6, tx = 0, ty = 0, cx = 0, cy = 0, last = 0;
+    var S = 0, time = 0, yaw = 0, tx = 0, ty = 0, cx = 0, cy = 0, ox = 0, lum = 1, last = 0;
+    function goal() { return Math.min(active, 3); }
+    function place() { return innerWidth >= 900 ? (active === 0 ? 3.1 : 3.5) : 0; }
+    function light() { return active === 0 ? 1 : (innerWidth >= 900 ? 0.7 : 0.45); }
+    ox = place(); S = goal(); lum = light();
     function draw() {
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      var M = mul(rotX(0.35 + cy), rotY(yaw + cx));
-      gl.useProgram(solid);
-      gl.uniformMatrix4fv(loc.sM, false, M); gl.uniformMatrix4fv(loc.sP, false, P);
-      gl.uniform3fv(loc.sA, A); gl.uniform3fv(loc.sB, B);
-      gl.bindBuffer(gl.ARRAY_BUFFER, bp); gl.enableVertexAttribArray(loc.sp); gl.vertexAttribPointer(loc.sp, 3, gl.FLOAT, false, 0, 0);
-      gl.bindBuffer(gl.ARRAY_BUFFER, bn); gl.enableVertexAttribArray(loc.sn); gl.vertexAttribPointer(loc.sn, 3, gl.FLOAT, false, 0, 0);
-      gl.drawArrays(gl.TRIANGLES, 0, pos.length / 3);
-      gl.disableVertexAttribArray(loc.sn);
-      var M2 = mul(rotX(0.35 + cy * 0.6), rotY(-yaw * 0.6 + cx * 0.6));
-      gl.useProgram(line);
-      gl.uniformMatrix4fv(loc.lM, false, M2); gl.uniformMatrix4fv(loc.lP, false, P);
-      gl.uniform4f(loc.lC, A[0] * LA, A[1] * LA, A[2] * LA, LA);
-      gl.bindBuffer(gl.ARRAY_BUFFER, be); gl.enableVertexAttribArray(loc.lp); gl.vertexAttribPointer(loc.lp, 3, gl.FLOAT, false, 0, 0);
-      gl.drawArrays(gl.LINES, 0, edges.length / 3);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      var M = mul(tr(ox, innerWidth >= 900 ? 0 : 1.6, innerWidth >= 900 ? -9.5 : -11), mul(rx(0.3 + cy), ry(yaw + cx)));
+      gl.uniformMatrix4fv(U.M, false, M); gl.uniformMatrix4fv(U.P, false, P);
+      gl.uniform1f(U.S, S); gl.uniform1f(U.T, time); gl.uniform1f(U.D, dpr);
+      gl.uniform1f(U.Z, small ? 13 : 15); gl.uniform1f(U.L, lum * (small ? 0.5 : 0.42));
+      gl.drawArrays(gl.POINTS, 0, N);
     }
-
-    var visible = true, raf = 0;
+    addEventListener("resize", function () { small = innerWidth < 760; size(); draw(); });
+    var raf = 0;
     function frame(now) {
       raf = 0;
-      if (!visible || document.hidden) return;
-      var dt = last ? Math.min((now - last) / 1000, 0.05) : 0; last = now;
-      yaw += dt * 0.18;
-      cx += (tx - cx) * Math.min(dt * 4, 1);
-      cy += (ty - cy) * Math.min(dt * 4, 1);
+      if (document.hidden) return;
+      var dt = last ? Math.min((now - last) / 1000, 0.05) : 0.016; last = now;
+      var e = Math.min(dt * 1.6, 1);
+      S += (goal() - S) * e; ox += (place() - ox) * e; lum += (light() - lum) * e;
+      time += dt; yaw += dt * 0.12;
+      cx += (tx - cx) * Math.min(dt * 2.5, 1); cy += (ty - cy) * Math.min(dt * 2.5, 1);
       draw();
       raf = requestAnimationFrame(frame);
     }
-    function start() { if (!raf && !reduceMq.matches) { last = 0; raf = requestAnimationFrame(frame); } }
-
+    function start() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
     addEventListener("pointermove", function (e) {
-      tx = (e.clientX / innerWidth - 0.5) * 0.9;
-      ty = (e.clientY / innerHeight - 0.5) * 0.6;
+      tx = (e.clientX / innerWidth - 0.5) * 0.9; ty = (e.clientY / innerHeight - 0.5) * 0.5;
     }, { passive: true });
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); }).observe(box);
-    }
-    document.addEventListener("visibilitychange", function () { if (!document.hidden) start(); });
-    if ("ResizeObserver" in window) new ResizeObserver(function () { size(); draw(); }).observe(cv);
-    onTheme.push(function () { colors(); draw(); });
-    reduceMq.addEventListener("change", function () { if (reduceMq.matches) draw(); else start(); });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && !reduce) start(); });
+    if (reduce) onScroll.push(function () { S = goal(); ox = place(); lum = light(); draw(); });
 
     draw();
-    box.classList.add("live");
-    start();
+    cv.classList.add("on");
+    if (!reduce) start();
   }
 
-  /* The static drawing shows first. The 3D starts on the visitor's first
-     interaction (or after a few quiet seconds), so it never delays loading. */
+  /* The CSS background shows first. The particles take over on the first
+     interaction, or after a few quiet seconds, so they never slow loading. */
   var started = false, evs = ["pointermove", "pointerdown", "keydown", "scroll", "touchstart"];
   function go() {
     if (started) return; started = true;
     evs.forEach(function (e) { removeEventListener(e, go); });
-    var run = function () { try { hero(); } catch (e) {} };
-    if ("requestIdleCallback" in window) requestIdleCallback(run, { timeout: 500 }); else setTimeout(run, 50);
+    var run = function () { try { field(); } catch (e) {} };
+    if ("requestIdleCallback" in window) requestIdleCallback(run, { timeout: 400 }); else setTimeout(run, 50);
   }
   function arm() {
     evs.forEach(function (e) { addEventListener(e, go, { passive: true }); });
-    setTimeout(go, 6000);
+    setTimeout(go, 5000);
   }
   if (document.readyState === "complete") arm(); else addEventListener("load", arm);
 })();
