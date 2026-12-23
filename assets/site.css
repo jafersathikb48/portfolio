@@ -577,3 +577,8 @@ h1,h2,h3,.case-big b{overflow-wrap:break-word}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 .calm .motto li .m-w{color:var(--st)}
+
+/* short bold and highlighted phrases never break across lines */
+main b,main em,.h2 em{white-space:nowrap}
+main b.wr{white-space:normal}
+.nw{white-space:nowrap}

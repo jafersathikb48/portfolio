@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=20261224a">
+<link rel="stylesheet" href="assets/site.css?v=20261224b">
 <script>(function(d){var c=d.classList;c.add(matchMedia("(prefers-reduced-motion: reduce)").matches?"calm":"motion","js");try{if(sessionStorage.getItem("intro"))c.add("seen");sessionStorage.setItem("intro","1")}catch(e){}})(document.documentElement)</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jafer Sathik B","jobTitle":"Software Engineer","url":"https://jafersathikb48.github.io/portfolio/","email":"mailto:jafersathikb48@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Coimbatore","addressRegion":"Tamil Nadu","addressCountry":"IN"},"alumniOf":"PSG College of Technology","sameAs":["https://github.com/jafersathikb48","https://www.linkedin.com/in/jafersathikb48"]}</script>
 </head>
@@ -91,7 +91,7 @@
       <div class="hero-copy">
         <p class="status"><span class="pulse" aria-hidden="true"></span><span>Open to internships &amp; freelance now · <span class="nowrap">full-time from 2027</span></span></p>
         <h1 id="name" class="name">Jafer <span class="name-b">Sathik B</span></h1>
-        <p class="role">I build and ship <b>complete products</b>, from the first conversation about the problem to <b>tested, deployed software</b>. B.Tech IT, PSG College of Technology.</p>
+        <p class="role">I build and ship <b>complete products</b>, from the first conversation about the problem to <b>tested, deployed software</b>. <span class="nw">B.Tech IT</span>, <span class="nw">PSG College of Technology</span>.</p>
         <div class="gl-slot" id="gl-slot" aria-hidden="true"><picture class="poster"><source media="(max-width: 759px), (max-width: 1099px) and (orientation: portrait)" srcset="assets/hero-poster-s.webp" width="640" height="640"><img src="assets/hero-poster.webp" width="1000" height="1000" alt="" decoding="async" fetchpriority="high"></picture></div>
         <ol class="motto" aria-label="How I work">
           <li data-stage="0" class="on"><button type="button"><span class="m-n">01</span><span class="m-w" data-split>Understand</span></button></li>
@@ -117,7 +117,7 @@
     <ul class="stats">
       <li class="st st-a" data-rise><p class="st-n"><span data-count="242">242</span></p><p class="st-t">registrations on Yutira 2026</p><p class="st-s">plus 28 paper submissions, on a platform I built and ran</p></li>
       <li class="st st-b" data-rise><p class="st-n"><span data-count="2">2</span></p><p class="st-t">apps used by real people</p><p class="st-s">a client's inventory system · Yutira registrations</p></li>
-      <li class="st st-c" data-rise><p class="st-n"><span data-count="65">65</span><small>s</small><em>→</em>1<small>s</small></p><p class="st-t">7 MB XML parse</p><p class="st-s">after my fix to xml-parser was merged</p></li>
+      <li class="st st-c" data-rise><p class="st-n"><span data-count="65">65</span><small>s</small><em>→</em>1<small>s</small></p><p class="st-t">7&nbsp;MB XML parse</p><p class="st-s">after my fix to xml-parser was merged</p></li>
       <li class="st st-d" data-rise><p class="st-n"><span data-count="10">10</span></p><p class="st-t">public projects</p><p class="st-s">from web apps and backend services to ML, all with code on GitHub</p></li>
       <li class="st st-e" data-rise><p class="st-n"><span data-count="4">4</span></p><p class="st-t">upstream pull requests</p><p class="st-s">2 merged (MDN, xml-parser) · 2 in review (Grafana, Bruno)</p></li>
     </ul>
@@ -139,7 +139,7 @@
         <article class="xp" id="xp-forge" tabindex="-1" data-rise>
           <div class="xp-copy">
             <h3 class="h3">Software Engineering Intern <span class="at">at IT Core Solutions</span></h3>
-            <p><b>Shipped the client's order and inventory system</b>, live on their hosting. A small manufacturer now accepts only the orders its stock can cover.</p>
+            <p><b class="wr">Shipped the client's order and inventory system</b>, live on their hosting. A small manufacturer now accepts only the orders its stock can cover.</p>
             <ul class="pts">
               <li>Expands each product's bill of materials into raw materials and deducts stock in <b>one locked transaction</b>, so two orders can't oversell the same material.</li>
               <li>Three roles with granular permissions, owner-transfer rules, a stock log for every movement, nightly PDF reports and Telegram alerts.</li>
@@ -158,7 +158,7 @@
         <article class="xp" id="xp-yutira" tabindex="-1" data-rise>
           <div class="xp-copy">
             <h3 class="h3">Full-Stack Developer <span class="at">for Yutira 2026, Dept. of Civil Engineering, PSG Tech</span></h3>
-            <p><b>Handled 242 registrations and 28 paper submissions</b> for Yutira 2026, a national technical symposium, on a platform I built and ran end to end.</p>
+            <p><b class="wr">Handled 242 registrations and 28 paper submissions</b> for Yutira 2026, a national technical symposium, on a platform I built and ran end to end.</p>
             <ul class="pts">
               <li>Email verification, sequential YUTIRA IDs, secure login and abstract submission, so participants could track their own status.</li>
               <li>An admin dashboard to search participants, confirm payments, mark attendance, review abstracts and export to Excel.</li>
@@ -298,11 +298,11 @@
         <p class="case-k"><span class="case-i">04</span><span class="tag">Test automation · QA</span></p>
         <h3 class="h3 case-t">Autonomous QA Platform</h3>
         <p class="case-v">Tests web pages and APIs end to end, and repairs a stale locator when a page changes.</p>
-        <p class="case-p">UI, API and accessibility suites against live sites, plus an AI layer that writes tests, heals locators and groups failures. <b>Playwright ran checkout 2× faster</b> than Selenium.</p>
+        <p class="case-p">UI, API and accessibility suites against live sites, plus an AI layer that writes tests, heals locators and groups failures. <b class="wr">Playwright ran checkout 2× faster</b> than Selenium.</p>
         <div class="bars bars-time" aria-label="Checkout run time, lower is better: Playwright 8.56 seconds, Selenium 17.17 seconds">
           <p class="bars-h">Checkout run <span>lower is better</span></p>
-          <div class="bar bar-win" style="--v:.4986"><span>Playwright</span><i></i><b>8.56 s</b></div>
-          <div class="bar" style="--v:1"><span>Selenium</span><i></i><b>17.17 s</b></div>
+          <div class="bar bar-win" style="--v:.4986"><span>Playwright</span><i></i><b>8.56&nbsp;s</b></div>
+          <div class="bar" style="--v:1"><span>Selenium</span><i></i><b>17.17&nbsp;s</b></div>
         </div>
         <ul class="pts">
           <li>Generated tests are accepted only if they parse, pass a safety check and pass against the live API.</li>
@@ -361,13 +361,13 @@
           <span class="pr-meta"><span><b>+95</b> −1 lines</span><span><b>66</b> tests passing</span><span>The new regression test fails on the old code</span></span>
           <span class="diff" aria-hidden="true"><span class="d-del">- if (xml.indexOf(prefix) === 0)</span><span class="d-add">+ if (xml.startsWith(prefix))</span></span>
           <span class="speed" aria-label="Parsing a 7 MB document: about 65 seconds before, about 1 second after">
-            <span class="sp-row"><span class="sp-l">Before</span><span class="sp-bar sp-old"><i></i></span><span class="sp-v">~65 s</span></span>
-            <span class="sp-row"><span class="sp-l">After</span><span class="sp-bar sp-new"><i></i></span><span class="sp-v">~1 s</span></span>
-            <span class="sp-cap">Time to parse a 7 MB document</span>
+            <span class="sp-row"><span class="sp-l">Before</span><span class="sp-bar sp-old"><i></i></span><span class="sp-v">~65&nbsp;s</span></span>
+            <span class="sp-row"><span class="sp-l">After</span><span class="sp-bar sp-new"><i></i></span><span class="sp-v">~1&nbsp;s</span></span>
+            <span class="sp-cap">Time to parse a 7&nbsp;MB document</span>
           </span>
         </a>
       </li>
-      <li class="pr" data-rise><a href="https://github.com/usebruno/bruno/pull/10097" rel="noopener"><span class="pr-top"><span class="badge b-rev">In review</span><span class="pr-repo">usebruno/bruno <i>#10097</i></span></span><span class="pr-t">Render large HTML responses in full by upgrading xml-formatter</span><span class="pr-d">A 5 MB HTML response froze the API client. The upgrade pulls in my xml-parser fix, so the full response formats quickly again.</span></a></li>
+      <li class="pr" data-rise><a href="https://github.com/usebruno/bruno/pull/10097" rel="noopener"><span class="pr-top"><span class="badge b-rev">In review</span><span class="pr-repo">usebruno/bruno <i>#10097</i></span></span><span class="pr-t">Render large HTML responses in full by upgrading xml-formatter</span><span class="pr-d">A 5&nbsp;MB HTML response froze the API client. The upgrade pulls in my xml-parser fix, so the full response formats quickly again.</span></a></li>
       <li class="pr" data-rise><a href="https://github.com/grafana/grafana/pull/141065" rel="noopener"><span class="pr-top"><span class="badge b-rev">In review</span><span class="pr-repo">grafana/grafana <i>#141065</i></span></span><span class="pr-t">Fix misaligned rows in “Time series to table”</span><span class="pr-d">When the chosen time field existed in only some frames, sparklines ended up next to another series' labels. Those frames now fall back to their first time field.</span></a></li>
       <li class="pr" data-rise><a href="https://github.com/mdn/content/pull/46869" rel="noopener"><span class="pr-top"><span class="badge b-ok">Merged</span><span class="pr-repo">mdn/content <i>#46869</i></span></span><span class="pr-t">Fix a misleading code comment in the Vibration API example</span><span class="pr-d">MDN Web Docs is the reference most web developers read.</span></a></li>
     </ul>
