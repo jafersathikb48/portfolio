@@ -2,25 +2,17 @@
 
 **Live site: https://jafersathikb48.github.io/portfolio/**
 
-My portfolio site: experience, a few projects, open-source contributions and a one-page résumé.
+My portfolio: what I'm working on, the systems I've shipped, projects, open-source contributions and how to reach me.
 
-The page follows how I work: **Understand** (background, education, leadership), **Build** (four featured projects with their headline numbers, plus a shorter list and my toolbox) and **Ship** (the two apps that ran in production and my upstream pull requests).
+It's a static site with no build step, no third-party requests and no trackers. `index.html` is the page, `assets/site.css` holds the styles and `assets/site.js` handles the mobile menu, section highlighting, scroll reveals, counters and the 3D knot in the hero. Text uses [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans), self-hosted in `assets/fonts/` under the SIL Open Font License (`OFL.txt`). Project screenshots live in `assets/work/` as WebP at 640 and 1200 px.
 
-It's a static site with no build step, no third-party requests and no trackers. `index.html` is the page, `resume.html` is the résumé and `resume.pdf` is printed from it. `assets/site.css` holds the styles and `assets/site.js` handles the scroll reveals, counters, tilt and the particle field. Headings use [Unbounded](https://github.com/googlefonts/unbounded), self-hosted in `assets/fonts/` under the SIL Open Font License (`OFL.txt`). Project screenshots live in `assets/work/` as WebP at 640 and 1200 px.
-
-The background is a field of a few thousand points drawn with plain WebGL, no library. As you scroll it morphs between four shapes, one per section: a spiral galaxy, a sphere, a cube lattice and a ring, and it turns with the pointer. A static gradient shows first; the WebGL version starts on the first interaction (or after a few seconds) and stays still if you prefer reduced motion.
+The knot is a (2,3) torus knot drawn with plain WebGL, no library, with colour that shifts between violet, pink and sky blue as the surface turns. A soft CSS glow is always there behind it; the WebGL part starts on the first interaction (or after a few seconds), pauses when it's off screen, and never runs if you prefer reduced motion.
 
 ## Run locally
 
     python -m http.server 8000
 
 Then visit http://localhost:8000.
-
-## Update the résumé PDF
-
-Edit `resume.html`, then print it to PDF with Chrome:
-
-    chrome --headless=new --no-pdf-header-footer --print-to-pdf=resume.pdf resume.html
 
 ## Deployment
 
