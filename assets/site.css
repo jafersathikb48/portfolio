@@ -338,26 +338,35 @@ code{font:500 .88em var(--mono);background:#eef0f7;padding:.1em .35em;border-rad
 .sk .chips span:hover{border-color:var(--c)}
 .draw use,.draw{stroke-dasharray:1 1;stroke-dashoffset:calc(1 - var(--dp,1))}
 
-/* ---------- how I work ---------- */
-.how{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:x}
-.how::before{content:"";position:absolute;left:8%;right:8%;top:52px;height:3px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--line2) 0 8px,transparent 8px 16px)}
-.motion .how::before{animation:dash 1.2s linear infinite}
-@keyframes dash{to{background-position:16px 0}}
-.hw{position:relative;display:flex;flex-direction:column;padding:1.25rem 1.15rem 1.3rem;border-radius:var(--r);background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
-.hw .ico{width:52px;height:52px;padding:11px;border-radius:16px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);border:1px solid color-mix(in srgb,var(--c) 25%,transparent);position:relative}
-.hw-n{margin-top:1rem;font:600 .78rem/1 var(--mono);color:var(--ct)}
-.hw h3{margin:.35rem 0 .55rem;font:800 1.35rem/1.1 var(--disp);letter-spacing:-.035em;color:var(--ct)}
-.hw>p{color:var(--ink2);font-size:.92rem}
-.hw h3+p{margin-bottom:.9rem}
+/* ---------- about ---------- */
+.about-g{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.story p{font-size:1.06rem;color:var(--ink2);max-width:62ch}
+.story p+p{margin-top:.9rem}
+.story p:first-child{color:var(--ink);font-size:1.14rem}
+.seek .card-h{margin-top:0}
+.seek p{color:var(--ink2)}
+.seek .lnk{margin-top:.6rem}
+.pf-h{margin:clamp(2rem,4vw,2.8rem) 0 1rem;font:700 .8rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pf-l{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pf{display:flex;flex-direction:column;padding:1.2rem 1.15rem 1.1rem;border-radius:var(--r);background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
+.pf .ico{width:46px;height:46px;padding:10px;border-radius:14px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);border:1px solid color-mix(in srgb,var(--c) 25%,transparent)}
+.pf h4{margin:.9rem 0 .45rem;font:800 1.15rem/1.15 var(--disp);letter-spacing:-.03em;color:var(--ct);overflow-wrap:break-word}
+.pf p{color:var(--ink2);font-size:.92rem;margin-bottom:.8rem}
+.pf a{margin-top:auto;display:inline-flex;align-items:center;gap:.35rem;align-self:flex-start;font-weight:700;font-size:.9rem;color:var(--ct);text-decoration:none;padding:.3rem 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .4s var(--ease)}
+.pf a:hover{background-size:100% 2px}
+.pf a:hover .ico-a{transform:translate(3px,-3px)}
+/* a stage word in the hero lands on its project: brief ring so the eye finds it */
+.xp,.case{scroll-margin-top:16px}
+.xp:focus,.case:focus{outline:none}
+.case{border-radius:28px}
+.flash{animation:ev-flash 1.6s var(--ease)}
+@keyframes ev-flash{18%,60%{box-shadow:0 0 0 3px color-mix(in srgb,var(--c,#4f46e5) 55%,transparent),0 18px 40px -14px color-mix(in srgb,var(--c,#4f46e5) 60%,transparent)}}
+.calm .flash{animation:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--c,#4f46e5) 55%,transparent)}
+@media (max-width:1199px){.pf-l{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:759px){.about-g,.pf-l{grid-template-columns:1fr}.story p,.story p:first-child{font-size:1rem}}
 .motto-hint{margin:0 0 1.5rem;font:600 .72rem/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.hw{scroll-margin-top:16px}
 .hint-c{display:none}
 @media (hover:hover) and (pointer:fine){.hint-t{display:none}.hint-c{display:inline}}
-.hw:focus{outline:none}
-.hw.flash{animation:hw-flash 1.5s var(--ease)}
-@keyframes hw-flash{0%,100%{box-shadow:var(--sh);border-color:var(--line)}18%,60%{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent),0 18px 40px -14px color-mix(in srgb,var(--c) 60%,transparent);border-color:var(--c)}}
-.calm .hw.flash{animation:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
-.hw .hw-ex{margin-top:auto;padding:.8rem .9rem;border-radius:14px;background:var(--alt);font-size:.88rem;color:var(--ink2);border-left:3px solid var(--c)}
 .bio{display:grid;grid-template-columns:1fr 1.3fr;gap:14px;margin-top:14px}
 .card{padding:1.4rem 1.5rem;border-radius:var(--r);background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
 .card .ico{color:var(--c);width:34px;height:34px}
@@ -427,8 +436,6 @@ code{font:500 .88em var(--mono);background:#eef0f7;padding:.1em .35em;border-rad
 @media (max-width:899px){
   .links{display:none}
   .top-in .btn{margin-left:auto}
-  .how{grid-template-columns:1fr}
-  .how::before{left:50px;right:auto;top:8%;bottom:8%;width:3px;height:auto;background:repeating-linear-gradient(180deg,var(--line2) 0 8px,transparent 8px 16px)}
   .bio{grid-template-columns:1fr}
   .prs{grid-template-columns:1fr}
   .pr-hero{grid-row:auto}
@@ -464,7 +471,6 @@ code{font:500 .88em var(--mono);background:#eef0f7;padding:.1em .35em;border-rad
   .gl-slot{width:52%}
 }
 
-@media (max-width:1199px) and (min-width:900px){.how{grid-template-columns:repeat(6,1fr)}.hw{grid-column:span 2}.hw:nth-child(4){grid-column:2/span 2}.how::before{display:none}}
 /* long words never push a box wider than the screen */
 h1,h2,h3,.case-big b{overflow-wrap:break-word}
 .grid>.pc,.pc-b{min-width:0}

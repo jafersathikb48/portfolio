@@ -56,7 +56,7 @@
     stage.style.setProperty("--hc", hues[i]);
     stage.style.setProperty("--hp", (i / LAST).toFixed(3));
   }
-  // each stage word links to its card in "How I work"; hover or focus previews its shape
+  // each stage word links to a project that shows it; hover or focus previews its shape
   var fine = W.matchMedia && W.matchMedia("(hover:hover) and (pointer:fine)").matches;
   function hold(k) {
     H.m = k; setStage(k); if (W.__heroRender) W.__heroRender();
