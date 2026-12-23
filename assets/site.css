@@ -128,15 +128,15 @@ code{font:500 .88em var(--mono);background:#eef0f7;padding:.1em .35em;border-rad
 .motto li[data-stage="2"]{--sc:var(--in);--st:var(--in-t)}
 .motto li[data-stage="3"]{--sc:#10b981;--st:#047857}
 .motto li[data-stage="4"]{--sc:var(--co);--st:var(--co-t)}
-.motto a{display:flex;align-items:center;gap:.4rem;min-height:44px;padding:.1rem 0;text-decoration:none;border-radius:8px;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+.motto button{margin:0;border:0;background:none;color:inherit;font:inherit;display:flex;align-items:center;gap:.4rem;min-height:44px;padding:.1rem 0;text-decoration:none;border-radius:8px;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
 .m-n{font:600 .8rem/1 var(--mono);color:var(--muted);transition:color .4s}
 .m-w{position:relative;display:inline-flex;font:700 clamp(1.2rem,1.65vw,1.5rem)/1.12 var(--disp);letter-spacing:-.035em;color:#6b7386;transition:color .45s var(--ease)}
 .m-w::after{content:"";position:absolute;left:0;right:0;bottom:-.04em;height:.12em;border-radius:4px;background:var(--sc);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s var(--ease)}
 .motto li.on .m-w{color:var(--st)}
 .motto li.on .m-w::after{transform:scaleX(1)}
 .motto li.on .m-n{color:var(--st)}
-.motto a:hover .m-w,.motto a:focus-visible .m-w{color:var(--ink)}
-.motto li.on a:hover .m-w,.motto li.on a:focus-visible .m-w{color:var(--st)}
+.motto button:hover .m-w,.motto button:focus-visible .m-w{color:var(--ink)}
+.motto li.on button:hover .m-w,.motto li.on button:focus-visible .m-w{color:var(--st)}
 @keyframes cap{from{opacity:0;transform:translateY(5px)}}
 .ch{display:inline-block;white-space:pre}
 .motion .split-in .ch{animation:rise .9s var(--spring) both;animation-delay:calc(var(--i) * 28ms + var(--d,0ms))}
@@ -452,7 +452,7 @@ code{font:500 .88em var(--mono);background:#eef0f7;padding:.1em .35em;border-rad
   .gl-slot{position:relative;inset:auto;width:auto;flex:none;height:min(34svh,300px);min-height:190px;margin:.7rem calc(var(--pad) * -1) .1rem;overflow:hidden}
   .motto{justify-content:space-between;gap:0 .4rem;margin:0 0 .15rem}
   .motto-hint{margin:0 0 .9rem;font-size:.64rem}
-  .motto a{flex-direction:column;align-items:flex-start;gap:.05rem}
+  .motto button{flex-direction:column;align-items:flex-start;gap:.05rem}
   .m-n{font-size:.62rem}
   .m-w{font-size:clamp(.84rem,4.3vw,1.08rem)}
 }
@@ -462,7 +462,7 @@ code{font:500 .88em var(--mono);background:#eef0f7;padding:.1em .35em;border-rad
   .role{font-size:1.1rem;max-width:36rem}
   .m-w{font-size:1.55rem}
   .motto{justify-content:flex-start;gap:.1rem .9rem}
-  .motto a{flex-direction:row;align-items:center;gap:.4rem}
+  .motto button{flex-direction:row;align-items:center;gap:.4rem}
   .gl-slot{height:min(40svh,460px);min-height:300px}
 }
 @media (min-width:760px) and (max-width:1099px) and (orientation:landscape){

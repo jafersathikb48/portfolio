@@ -49,6 +49,7 @@
     motto.forEach(function (li, k) {
       var on = k === i;
       li.classList.toggle("on", on);
+      li.firstElementChild.setAttribute("aria-pressed", on ? "true" : "false");
       li.classList.remove("wave");
       if (on && !first) requestAnimationFrame(function () { requestAnimationFrame(function () { li.classList.add("wave"); }); });
     });
@@ -56,47 +57,22 @@
     stage.style.setProperty("--hc", hues[i]);
     stage.style.setProperty("--hp", (i / LAST).toFixed(3));
   }
-  // each stage word links to a project that shows it; hover or focus previews its shape
+  // each stage word switches the hero to that stage; hover or focus previews it
   var fine = W.matchMedia && W.matchMedia("(hover:hover) and (pointer:fine)").matches;
   function hold(k) {
     H.m = k; setStage(k); if (W.__heroRender) W.__heroRender();
     if (!calm) { auto = false; clearTimeout(resume); }
   }
-  function release(k) { if (!calm) { clearTimeout(resume); resume = setTimeout(function () { startAuto(k); }, 2500); } }
+  function release(k, wait) { if (!calm) { clearTimeout(resume); resume = setTimeout(function () { startAuto(k); }, wait || 2500); } }
   motto.forEach(function (li, k) {
-    var a = li.querySelector("a"), card = doc.querySelector(a.getAttribute("href"));
+    var b = li.querySelector("button");
     if (fine) {
-      a.addEventListener("mouseenter", function () { hold(k); });
-      a.addEventListener("mouseleave", function () { release(k); });
+      b.addEventListener("mouseenter", function () { hold(k); });
+      b.addEventListener("mouseleave", function () { release(k); });
     }
-    a.addEventListener("focus", function () { hold(k); });
-    a.addEventListener("blur", function () { release(k); });
-    a.addEventListener("click", function (e) {
-      if (!card) return;
-      e.preventDefault();
-      hold(k); release(k);
-      card.classList.remove("flash");
-      // sections further down only lay out as they near the screen, so the
-      // target can move while scrolling: keep correcting until the card is in place
-      var tries = 0, lastTop = null;
-      (function go() {
-        card.scrollIntoView({ behavior: calm || tries > 1 ? "auto" : "smooth", block: "start" });
-        var t0 = performance.now();
-        (function settle() {
-          var top = card.getBoundingClientRect().top;
-          var dt = performance.now() - t0;
-          if (dt > 160 && lastTop !== null && Math.abs(top - lastTop) < 0.5 || dt > 1600) {
-            var want = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-            if (Math.abs(top - want - 16) > 6 && ++tries < 5) { lastTop = null; return go(); }
-            card.focus({ preventScroll: true });
-            card.classList.add("flash");
-            setTimeout(function () { card.classList.remove("flash"); }, 1600);
-            return;
-          }
-          lastTop = top; requestAnimationFrame(settle);
-        })();
-      })();
-    });
+    b.addEventListener("focus", function () { hold(k); });
+    b.addEventListener("blur", function () { release(k); });
+    b.addEventListener("click", function () { hold(k); release(k, 6000); });
   });
   var resume = 0;
   setStage(0);
