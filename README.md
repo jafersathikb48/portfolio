@@ -2,11 +2,24 @@
 
 **Live site: https://jafersathikb48.github.io/portfolio/**
 
-My portfolio: what I'm working on, the systems I've shipped, projects, open-source contributions and how to reach me.
+My portfolio: experience, selected projects, open-source work, skills and how to reach me.
 
-It's a static site with no build step, no third-party requests and no trackers. `index.html` is the page, `assets/site.css` holds the styles and `assets/site.js` handles the mobile menu, section highlighting, scroll reveals, counters and the 3D knot in the hero. Text uses [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans), self-hosted in `assets/fonts/` under the SIL Open Font License (`OFL.txt`). Project screenshots live in `assets/work/` as WebP at 640 and 1200 px.
+It's a static site with no build step, no frameworks, no third-party requests and no trackers.
 
-The knot is a (2,3) torus knot drawn with plain WebGL, no library, with colour that shifts between violet, pink and sky blue as the surface turns. A soft CSS glow is always there behind it; the WebGL part starts on the first interaction (or after a few seconds), pauses when it's off screen, and never runs if you prefer reduced motion.
+- `index.html` is the whole page.
+- `assets/site.css` holds the styles. Layouts for phones, tablets and laptops are written separately.
+- `assets/site.js` runs the scroll-linked parts: the section nav and progress bar, the hero stages, the experience timeline, metric bars, counters, project filters and a few small interactions.
+- `assets/hero.js` draws the hero scene with plain WebGL, no library.
+
+## The hero scene
+
+A few thousand points move between five forms that follow how I work. **Understand** is a sphere being scanned, with orbit rings. **Design** is a blueprint of connected boxes on a grid. **Build** is a stack of three layers. **Test** is a shield with a check mark. **Deploy** is a paper plane with a trail. Scrolling through the hero moves between them, and the points react to the cursor (or a tap on phones).
+
+The first paint is a pre-rendered image of the same scene (`assets/hero-poster*.webp`), so the page looks complete straight away. The live scene takes over on the first scroll, pointer move or tap, or a few seconds after load. It uses fewer points and a lower pixel ratio on phones, pauses when it's off screen or the tab is hidden, and is replaced by a still image if you prefer reduced motion.
+
+## Fonts and images
+
+Headings use [Sora](https://github.com/sora-xor/sora-font) and body text uses [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans), both self-hosted in `assets/fonts/` under the SIL Open Font License. Project screenshots are in `assets/work/` as WebP at 640 and 1200 px.
 
 ## Run locally
 

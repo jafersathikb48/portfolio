@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jafer Sathik B · Software Engineer</title>
-<meta name="description" content="Jafer Sathik B, software engineer in Coimbatore, India. Backend services, data and ML pipelines, and test automation, with two apps in production.">
+<meta name="description" content="Jafer Sathik B, software engineer in Coimbatore, India. Backend services, data and ML pipelines and test automation. Two apps in production, fixes merged into MDN and xml-parser.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://jafersathikb48.github.io/portfolio/">
@@ -12,264 +12,504 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jafer Sathik B">
 <meta property="og:title" content="Jafer Sathik B · Software Engineer">
-<meta property="og:description" content="Backend services, data and ML pipelines, and test automation, with two apps in production.">
+<meta property="og:description" content="Understand, design, build, test, deploy. Backend services, data and ML pipelines and test automation, with two apps in production.">
 <meta property="og:url" content="https://jafersathikb48.github.io/portfolio/">
 <meta property="og:image" content="https://jafersathikb48.github.io/portfolio/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Jafer Sathik B, software engineer">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")</script>
+<script>(function(d){var c=d.classList;c.add(matchMedia("(prefers-reduced-motion: reduce)").matches?"calm":"motion","js");try{if(sessionStorage.getItem("intro"))c.add("seen");sessionStorage.setItem("intro","1")}catch(e){}})(document.documentElement)</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jafer Sathik B","jobTitle":"Software Engineer","url":"https://jafersathikb48.github.io/portfolio/","email":"mailto:jafersathikb48@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Coimbatore","addressRegion":"Tamil Nadu","addressCountry":"IN"},"alumniOf":"PSG College of Technology","sameAs":["https://github.com/jafersathikb48","https://www.linkedin.com/in/jafersathikb48"]}</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 32 32"><circle cx="14" cy="14" r="8.5" pathLength="1"/><path d="M20.5 20.5 27 27" pathLength="1"/><path d="M10.5 14h7M14 10.5v7" pathLength="1"/></symbol>
+    <symbol id="i-blocks" viewBox="0 0 32 32"><path d="M5 22.5 16 28l11-5.5M5 16l11 5.5L27 16M16 4 5 9.5 16 15l11-5.5z" pathLength="1"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 32 32"><path d="M19 4c5 1 8 4 9 9l-9 9-6-6z" pathLength="1"/><path d="M13 16 8 15l-4 4 6 1M19 22l1 5 4-4-1-6" pathLength="1"/><path d="M9 23c-2 0-4 2-4 4 2 0 4-2 4-4z" pathLength="1"/><circle cx="21" cy="11" r="2" pathLength="1"/></symbol>
+    <symbol id="i-code" viewBox="0 0 32 32"><path d="m11 9-7 7 7 7M21 9l7 7-7 7M18 6l-4 20" pathLength="1"/></symbol>
+    <symbol id="i-server" viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="9" rx="2" pathLength="1"/><rect x="5" y="18" width="22" height="9" rx="2" pathLength="1"/><path d="M10 9.5h.01M10 22.5h.01M15 9.5h7M15 22.5h7" pathLength="1"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 32 32"><path d="M5 5v22h22" pathLength="1"/><path d="m9 21 6-7 4 4 8-9" pathLength="1"/></symbol>
+    <symbol id="i-db" viewBox="0 0 32 32"><ellipse cx="16" cy="8" rx="10" ry="4" pathLength="1"/><path d="M6 8v16c0 2.2 4.5 4 10 4s10-1.8 10-4V8M6 16c0 2.2 4.5 4 10 4s10-1.8 10-4" pathLength="1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 32 32"><path d="M16 4 6 8v8c0 6 4.5 10.5 10 12 5.5-1.5 10-6 10-12V8z" pathLength="1"/><path d="m11 16 4 4 7-8" pathLength="1"/></symbol>
+    <symbol id="i-ship" viewBox="0 0 32 32"><path d="M4 16h6l3-8 6 16 3-8h6" pathLength="1"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 32 32"><rect x="4" y="5" width="9" height="7" rx="2" pathLength="1"/><rect x="19" y="20" width="9" height="7" rx="2" pathLength="1"/><path d="M8.5 12v6a5 5 0 0 0 5 5H19" pathLength="1"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 32 32"><path d="M16 7 3 13l13 6 13-6z" pathLength="1"/><path d="M8 15.5V22c2 2 5 3 8 3s6-1 8-3v-6.5M29 13v7" pathLength="1"/></symbol>
+    <symbol id="i-users" viewBox="0 0 32 32"><circle cx="12" cy="11" r="4.5" pathLength="1"/><path d="M4 26c0-4.5 3.5-8 8-8s8 3.5 8 8" pathLength="1"/><path d="M21 6.5a4.5 4.5 0 0 1 0 9M23.5 18.5c2.6 1.2 4.5 4 4.5 7.5" pathLength="1"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 32 32"><circle cx="9" cy="7" r="3" pathLength="1"/><circle cx="9" cy="25" r="3" pathLength="1"/><circle cx="23" cy="11" r="3" pathLength="1"/><path d="M9 10v12M23 14c0 5-6 6-12 9" pathLength="1"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="18" rx="3" pathLength="1"/><path d="m5 9 11 8 11-8" pathLength="1"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+    <symbol id="i-medal" viewBox="0 0 32 32"><path d="M11 4h10l-2 8h-6z" pathLength="1"/><circle cx="16" cy="20" r="7.5" pathLength="1"/><path d="m16 16.5 1.1 2.3 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" pathLength="1"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  </defs>
+</svg>
+
+<div class="intro" aria-hidden="true">
+  <div class="intro-mark"><span class="intro-ring"></span><span class="intro-logo">JSB</span></div>
+  <p class="intro-words"><span>Understand</span><span>Design</span><span>Build</span><span>Test</span><span>Deploy</span></p>
+</div>
+
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav-wrap">
-  <nav class="nav" aria-label="Main">
-    <a class="logo" href="#main" aria-label="Jafer Sathik B, back to top"><span aria-hidden="true">JS</span></a>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#open-source">Open source</a></li>
-      <li><a href="#about">About</a></li>
-    </ul>
-    <a class="pill pill-grad pill-sm" href="#contact">Get in touch</a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
-  </nav>
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="mono-logo" href="#main"><span>JSB</span><span class="sr"> Jafer Sathik B, back to top</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#experience" data-nav="experience">Experience</a>
+      <a href="#work" data-nav="work">Projects</a>
+      <a href="#open-source" data-nav="open-source">Open source</a>
+      <a href="#skills" data-nav="skills">Skills</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#achievements" data-nav="achievements">Achievements</a>
+      <span class="links-ind" aria-hidden="true"></span>
+    </nav>
+    <a class="btn btn-ink btn-sm magnet" href="#contact"><span>Contact</span></a>
+  </div>
+  <div class="progress" aria-hidden="true"><i></i></div>
 </header>
+
+<nav class="dock" aria-label="Sections">
+  <a href="#experience" data-nav="experience"><svg class="ico"><use href="#i-flow"/></svg><span>Work</span></a>
+  <a href="#work" data-nav="work"><svg class="ico"><use href="#i-blocks"/></svg><span>Projects</span></a>
+  <a href="#open-source" data-nav="open-source"><svg class="ico"><use href="#i-branch"/></svg><span>Open source</span></a>
+  <a href="#skills" data-nav="skills"><svg class="ico"><use href="#i-code"/></svg><span>Skills</span></a>
+  <a href="#contact" data-nav="contact"><svg class="ico"><use href="#i-mail"/></svg><span>Contact</span></a>
+</nav>
 
 <main id="main">
 
-<section class="hero" aria-labelledby="name">
-  <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
-  <canvas class="knot" id="knot" aria-hidden="true"></canvas>
-  <div class="wrap hero-in">
-    <p class="chip-live"><span class="dot" aria-hidden="true"></span>Open to internships and freelance work · full-time from 2027</p>
-    <h1 id="name" class="h1">Jafer <span class="grad">Sathik B</span></h1>
-    <p class="role">Software engineer building backend services, data and ML pipelines, and test automation.</p>
-    <p class="lede">I'm a B.Tech IT student at PSG College of Technology in Coimbatore. I like taking a messy problem, working out what the people who have it actually need, and shipping software that holds up. Two of my apps have run in production.</p>
-    <div class="cta">
-      <a class="pill pill-grad" href="mailto:jafersathikb48@gmail.com">Email me</a>
-      <a class="pill pill-line" href="https://www.linkedin.com/in/jafersathikb48" rel="noopener">LinkedIn</a>
-      <a class="pill pill-line" href="https://github.com/jafersathikb48" rel="noopener">GitHub</a>
+<section class="hero" id="hero" aria-labelledby="name">
+  <div class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <canvas class="gl" id="gl" aria-hidden="true"></canvas>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="status"><span class="pulse" aria-hidden="true"></span><span class="st-long">Open to internships &amp; freelance now · full-time from 2027</span><span class="st-short">Open to work now · full-time from 2027</span></p>
+        <h1 id="name" class="name">Jafer <span class="name-b">Sathik B</span></h1>
+        <p class="role">I build <b>backend services</b>, <b>data &amp; ML pipelines</b> and <b>test automation</b> end to end, with tests and CI from the first commit. A team gets software it can run, trust and hand over. B.Tech IT, PSG College of Technology.</p>
+        <div class="gl-slot" id="gl-slot" aria-hidden="true"><picture class="poster"><source media="(max-width: 759px), (max-width: 1099px) and (orientation: portrait)" srcset="assets/hero-poster-s.webp" width="640" height="640"><img src="assets/hero-poster.webp" width="1000" height="1000" alt="" decoding="async" fetchpriority="high"></picture></div>
+        <ol class="motto" aria-label="How I work">
+          <li data-stage="0" class="on"><button type="button" aria-pressed="true"><span class="m-n">01</span><span class="m-w" data-split>Understand</span></button><p>I talk to the people who have the problem and write the trade-offs down before the code.</p></li>
+          <li data-stage="1"><button type="button"><span class="m-n">02</span><span class="m-w" data-split>Design</span></button><p>I sketch the data model, APIs and failure cases first, and record the big decisions.</p></li>
+          <li data-stage="2"><button type="button"><span class="m-n">03</span><span class="m-w" data-split>Build</span></button><p>I build in small, readable steps in Python, TypeScript or PHP, with tests alongside.</p></li>
+          <li data-stage="3"><button type="button"><span class="m-n">04</span><span class="m-w" data-split>Test</span></button><p>Unit, API and UI suites, backtests, chaos and mutation tests, so the numbers hold up.</p></li>
+          <li data-stage="4"><button type="button"><span class="m-n">05</span><span class="m-w" data-split>Deploy</span></button><p>CI on every push, Docker Compose and clear READMEs, so anyone can run it in minutes.</p></li>
+        </ol>
+        <div class="cta">
+          <a class="btn btn-grad magnet" href="mailto:jafersathikb48@gmail.com"><span>Email me</span></a>
+          <a class="btn btn-line magnet" href="https://github.com/jafersathikb48" rel="noopener" aria-label="See the code on GitHub"><svg class="ico-s" aria-hidden="true"><use href="#i-gh"/></svg><span>See the code</span></a>
+          <a class="btn btn-line magnet" href="https://www.linkedin.com/in/jafersathikb48" rel="noopener" aria-label="LinkedIn"><svg class="ico-s" aria-hidden="true"><use href="#i-in"/></svg><span>LinkedIn</span></a>
+        </div>
+      </div>
     </div>
+    <div class="rail" aria-hidden="true"><span class="rail-k">Scroll</span><span class="rail-bar"><i></i></span><span class="rail-s" id="rail-s">Understand</span></div>
   </div>
 </section>
 
-<section class="band" aria-labelledby="h-glance">
+<section class="impact" aria-labelledby="h-impact">
   <div class="wrap">
-    <h2 id="h-glance" class="eyebrow">At a glance</h2>
-    <ul class="bento">
-      <li class="b b-wide rv"><p class="num"><span data-n="2">2</span></p><p class="b-t">apps in production</p><p class="b-s">An order and inventory system for IT Core Solutions, and the registration platform for Yutira 2026.</p></li>
-      <li class="b rv"><p class="num"><span data-n="242">242</span></p><p class="b-t">registrations on Yutira 2026</p><p class="b-s">Plus 28 paper submissions.</p></li>
-      <li class="b rv"><p class="num"><span data-n="2">2</span></p><p class="b-t">pull requests merged upstream</p><p class="b-s">MDN Web Docs and xml-parser.</p></li>
-      <li class="b rv"><p class="num"><span data-n="450">450</span></p><p class="b-t">Walmart series forecast</p><p class="b-s">Backtested over 7 rolling folds.</p></li>
-      <li class="b b-wide b-edu rv">
-        <p class="b-k">Education</p>
-        <p class="b-row"><b>B.Tech, Information Technology</b><span>PSG College of Technology, Coimbatore</span></p>
-        <p class="b-row"><b>Diploma, Civil Engineering</b><span>Al-Ameen Polytechnic College, Erode</span></p>
-      </li>
-      <li class="b b-loc rv"><p class="b-k">Based in</p><p class="b-big">Coimbatore</p><p class="b-s">Tamil Nadu, India</p></li>
-      <li class="b b-full rv">
-        <p class="b-k">Contributed to</p>
-        <p class="repos"><a href="https://github.com/mdn/content/pull/46869" rel="noopener">mdn/content</a><a href="https://github.com/grafana/grafana/pull/141065" rel="noopener">grafana/grafana</a><a href="https://github.com/usebruno/bruno/pull/10097" rel="noopener">usebruno/bruno</a><a href="https://github.com/chrisbottin/xml-parser/pull/79" rel="noopener">chrisbottin/xml-parser</a></p>
-      </li>
+    <h2 id="h-impact" class="sr">Impact in numbers</h2>
+    <ul class="stats">
+      <li class="st st-a" data-rise><p class="st-n"><span data-count="242">242</span></p><p class="st-t">registrations on Yutira 2026</p><p class="st-s">plus 28 paper submissions, on a platform I built and ran</p></li>
+      <li class="st st-b" data-rise><p class="st-n"><span data-count="2">2</span></p><p class="st-t">apps in production</p><p class="st-s">IT Core Solutions inventory · Yutira registrations</p></li>
+      <li class="st st-c" data-rise><p class="st-n"><span data-count="65">65</span><small>s</small><em>→</em>1<small>s</small></p><p class="st-t">7 MB XML parse</p><p class="st-s">after my fix to xml-parser was merged</p></li>
+      <li class="st st-d" data-rise><p class="st-n"><span data-count="1487">1,487</span></p><p class="st-t">commits in the last year</p><p class="st-s">across 10 public projects and upstream work</p></li>
+      <li class="st st-e" data-rise><p class="st-n"><span data-count="4">4</span></p><p class="st-t">upstream pull requests</p><p class="st-s">2 merged (MDN, xml-parser) · 2 in review (Grafana, Bruno)</p></li>
     </ul>
+    <div class="why" data-rise>
+      <h2 class="why-h">Why hire me</h2>
+      <ul class="why-l">
+        <li><a href="#experience"><svg class="ico" aria-hidden="true"><use href="#i-rocket"/></svg><b>Ships end to end</b><span>Built, deployed and handed over two production apps.</span></a></li>
+        <li><a href="#experience"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><b>Real users</b><span>242 people registered through a platform I built.</span></a></li>
+        <li><a href="#work"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><b>Tested and CI'd</b><span>Unit, API, UI, chaos and mutation tests; CI on every push.</span></a></li>
+        <li><a href="#open-source"><svg class="ico" aria-hidden="true"><use href="#i-branch"/></svg><b>Open-source contributor</b><span>Fixes merged into MDN and xml-parser.</span></a></li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <section class="sec" id="experience" aria-labelledby="h-exp">
   <div class="wrap">
-    <div class="head rv">
-      <p class="eyebrow">Experience</p>
-      <h2 id="h-exp" class="h2">Software people <span class="grad">depend on</span></h2>
-      <p class="sub">Two systems I built, deployed and handed over.</p>
-    </div>
-    <div class="two">
-      <article class="card xp rv">
-        <figure class="shot"><img src="assets/work/forge-inventory-640.webp" srcset="assets/work/forge-inventory-640.webp 640w, assets/work/forge-inventory-1200.webp 1200w" sizes="(min-width: 960px) 560px, calc(100vw - 2.5rem)" width="1200" height="675" loading="lazy" decoding="async" alt="Forge Inventory dashboard with today's orders by status and low-stock materials"></figure>
-        <div class="card-in">
-          <p class="meta"><span class="tag t-violet">Internship</span>Dec 2025 – Mar 2026</p>
-          <h3 class="h3">Software Engineering Intern</h3>
-          <p class="org">IT Core Solutions</p>
-          <p>Built the client's order and inventory system in Laravel and deployed it on their hosting, where it decides from live stock whether each order can be fulfilled.</p>
-          <ul class="pts">
-            <li>Expands each product's bill of materials into raw materials and deducts stock in one locked transaction, so two orders can't oversell the same material.</li>
-            <li>Three roles with granular permissions, owner-transfer rules, a stock log for every movement, nightly PDF reports and Telegram alerts.</li>
-          </ul>
-          <p class="chips"><span>PHP</span><span>Laravel</span><span>MySQL</span><span>Tailwind CSS</span><span>PHPUnit</span></p>
-          <p class="links"><a href="https://github.com/jafersathikb48/forge-inventory" rel="noopener">Code <span aria-hidden="true">↗</span></a><a href="https://ams.itcoresolutions.in/" rel="noopener">Live site (client login) <span aria-hidden="true">↗</span></a></p>
-        </div>
-      </article>
-      <article class="card xp rv">
-        <figure class="shot"><img src="assets/work/yutira-event-platform-640.webp" srcset="assets/work/yutira-event-platform-640.webp 640w, assets/work/yutira-event-platform-1200.webp 1200w" sizes="(min-width: 960px) 560px, calc(100vw - 2.5rem)" width="1200" height="675" loading="lazy" decoding="async" alt="Yutira 2026 symposium home page with event countdown"></figure>
-        <div class="card-in">
-          <p class="meta"><span class="tag t-pink">Freelance</span>Mar 2026</p>
-          <h3 class="h3">Full-Stack Developer</h3>
-          <p class="org">Department of Civil Engineering, PSG College of Technology</p>
-          <p>Built the registration platform for Yutira 2026, a national technical symposium, and ran it on the college domain during the event: <strong class="hl">242 registrations</strong> and <strong class="hl">28 paper submissions</strong>.</p>
-          <ul class="pts">
-            <li>Email verification, sequential YUTIRA IDs, secure login and abstract submission, so participants could track their own status.</li>
-            <li>An admin dashboard to search participants, confirm payments, mark attendance, review abstracts and export to Excel.</li>
-          </ul>
-          <p class="chips"><span>Next.js</span><span>React</span><span>MongoDB</span><span>Nodemailer</span><span>Vitest</span></p>
-          <p class="links"><a href="https://github.com/jafersathikb48/yutira-event-platform" rel="noopener">Code <span aria-hidden="true">↗</span></a><span class="quiet">Ran on yutira.psgtech.ac.in for the event</span></p>
-        </div>
-      </article>
-    </div>
+    <header class="head" data-rise>
+      <p class="kicker"><span>01</span>Experience</p>
+      <h2 id="h-exp" class="h2">Software people <em>depend on</em></h2>
+      <p class="sub">Two systems I built, deployed and handed over, and the fixes I've sent to projects other people rely on.</p>
+    </header>
+
+    <ol class="tl" data-tl>
+      <li class="tl-line" aria-hidden="true"><i></i></li>
+      <li class="tl-item">
+        <div class="tl-when"><span class="tl-dot" aria-hidden="true"></span><p class="tl-date">Dec 2025 – Mar 2026</p><p class="tl-type t-b">Internship</p></div>
+        <article class="xp" data-rise>
+          <div class="xp-copy">
+            <h3 class="h3">Software Engineering Intern <span class="at">at IT Core Solutions</span></h3>
+            <p><b>Shipped the client's order and inventory system</b>, live on their hosting. A small manufacturer now accepts only the orders its stock can cover.</p>
+            <ul class="pts">
+              <li>Expands each product's bill of materials into raw materials and deducts stock in <b>one locked transaction</b>, so two orders can't oversell the same material.</li>
+              <li>Three roles with granular permissions, owner-transfer rules, a stock log for every movement, nightly PDF reports and Telegram alerts.</li>
+            </ul>
+            <p class="chips"><span>PHP</span><span>Laravel</span><span>MySQL</span><span>Tailwind CSS</span><span>PHPUnit</span></p>
+            <p class="lnk"><a href="https://github.com/jafersathikb48/forge-inventory" rel="noopener">See the code<svg class="ico-a" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="https://ams.itcoresolutions.in/" rel="noopener">Live site (client login)<svg class="ico-a" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+          </div>
+          <div class="xp-media tilt">
+            <figure class="frame"><span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/work/forge-inventory-640.webp" srcset="assets/work/forge-inventory-640.webp 640w, assets/work/forge-inventory-1200.webp 1200w" sizes="(min-width: 1100px) 520px, (min-width: 760px) 45vw, calc(100vw - 3rem)" width="1200" height="675" loading="lazy" decoding="async" alt="Forge Inventory dashboard with today's orders by status and low-stock materials"></figure>
+            <figure class="frame frame-float"><img src="assets/work/forge-bom-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="Bill of materials editor for a product"></figure>
+          </div>
+        </article>
+      </li>
+      <li class="tl-item">
+        <div class="tl-when"><span class="tl-dot" aria-hidden="true"></span><p class="tl-date">Mar 2026</p><p class="tl-type t-c">Freelance</p></div>
+        <article class="xp" data-rise>
+          <div class="xp-copy">
+            <h3 class="h3">Full-Stack Developer <span class="at">for Yutira 2026, Dept. of Civil Engineering, PSG Tech</span></h3>
+            <p><b>Handled 242 registrations and 28 paper submissions</b> for Yutira 2026, a national technical symposium, on a platform I built and ran end to end.</p>
+            <p class="xp-kpis"><span><b data-count="242">242</b> registrations</span><span><b data-count="28">28</b> paper submissions</span></p>
+            <ul class="pts">
+              <li>Email verification, sequential YUTIRA IDs, secure login and abstract submission, so participants could track their own status.</li>
+              <li>An admin dashboard to search participants, confirm payments, mark attendance, review abstracts and export to Excel.</li>
+            </ul>
+            <p class="chips"><span>Next.js</span><span>React</span><span>MongoDB</span><span>Nodemailer</span><span>Vitest</span></p>
+            <p class="lnk"><a href="https://github.com/jafersathikb48/yutira-event-platform" rel="noopener">See the code<svg class="ico-a" aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="quiet">Ran on yutira.psgtech.ac.in for the event</span></p>
+          </div>
+          <div class="xp-media tilt">
+            <figure class="frame"><span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/work/yutira-event-platform-640.webp" srcset="assets/work/yutira-event-platform-640.webp 640w, assets/work/yutira-event-platform-1200.webp 1200w" sizes="(min-width: 1100px) 520px, (min-width: 760px) 45vw, calc(100vw - 3rem)" width="1200" height="675" loading="lazy" decoding="async" alt="Yutira 2026 symposium home page with event countdown"></figure>
+          </div>
+        </article>
+      </li>
+      <li class="tl-item">
+        <div class="tl-when"><span class="tl-dot" aria-hidden="true"></span><p class="tl-date">Dec 2026</p><p class="tl-type t-a">Open source</p></div>
+        <article class="xp xp-os" data-rise>
+          <div class="xp-copy">
+            <h3 class="h3">Contributor <span class="at">to MDN, xml-parser, Grafana and Bruno</span></h3>
+            <p><b>Got two pull requests merged</b>, with two more in review. My xml-parser fix makes a 7&nbsp;MB document parse in <b>about 1&nbsp;s instead of 65&nbsp;s</b>.</p>
+            <p class="lnk"><a href="#open-source">See the pull requests<svg class="ico-a" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+          </div>
+        </article>
+      </li>
+    </ol>
   </div>
 </section>
 
-<section class="sec sec-tint" id="projects" aria-labelledby="h-proj">
+<section class="sec sec-work" id="work" aria-labelledby="h-work">
   <div class="wrap">
-    <div class="head rv">
-      <p class="eyebrow">Projects</p>
-      <h2 id="h-proj" class="h2">Things I've <span class="grad">built</span></h2>
-      <p class="sub">Each one has tests and a README, and the numbers below can be reproduced from the repo.</p>
-    </div>
-    <div class="grid2">
-      <article class="card pj rv" style="--c:#5b2cf6;--bg:#f3f0ff">
-        <figure class="shot"><img src="assets/work/durable-agent-workflow-engine-640.webp" srcset="assets/work/durable-agent-workflow-engine-640.webp 640w, assets/work/durable-agent-workflow-engine-1200.webp 1200w" sizes="(min-width: 960px) 560px, calc(100vw - 2.5rem)" width="1200" height="675" loading="lazy" decoding="async" alt="Workflow timeline of a support-ticket workflow waiting for human approval"></figure>
-        <div class="card-in">
-          <p class="meta"><span class="tag">Distributed systems · AI agents</span></p>
-          <h3 class="h3">Durable Agent Workflow Engine</h3>
-          <p class="kpi"><b class="grad">Exactly once</b> side effects per idempotency key, checked by a chaos test that kills workers mid-run.</p>
-          <p>A Temporal-style engine for long-running AI-agent workflows. If a worker dies mid-run, another one resumes from the stored history.</p>
-          <ul class="pts">
-            <li>Event-sourced history with deterministic replay, optimistic concurrency and a determinism-violation detector.</li>
-            <li>PostgreSQL task queue with <code>SKIP LOCKED</code>, leases, leader election and per-tenant quotas.</li>
-            <li>Saga compensation, durable timers, human approval, OpenTelemetry traces and a Grafana dashboard.</li>
-          </ul>
-          <p class="chips"><span>TypeScript</span><span>Node.js</span><span>PostgreSQL</span><span>OpenTelemetry</span><span>Docker</span></p>
-          <p class="links"><a href="https://github.com/jafersathikb48/durable-agent-workflow-engine" rel="noopener">View the code <span aria-hidden="true">↗</span></a></p>
-        </div>
-      </article>
-      <article class="card pj rv" style="--c:#0369a1;--bg:#eef8ff">
-        <figure class="shot"><img src="assets/work/forecasting-640.webp" srcset="assets/work/forecasting-640.webp 640w, assets/work/forecasting-1200.webp 1200w" sizes="(min-width: 960px) 560px, calc(100vw - 2.5rem)" width="1200" height="675" loading="lazy" decoding="async" alt="Dashboard showing a 28-day demand forecast with prediction intervals for one Walmart item"></figure>
-        <div class="card-in">
-          <p class="meta"><span class="tag">Data science · Forecasting</span></p>
-          <h3 class="h3">Agentic Demand Forecasting Copilot</h3>
-          <p class="kpi"><b class="grad">0.447 WAPE</b> vs 0.492 for seasonal naive, on 450 Walmart M5 series over 7 rolling folds.</p>
-          <p>Forecasts daily sales, turns them into reorder decisions, and answers questions through a tool-calling agent.</p>
-          <ul class="pts">
-            <li>Leakage-safe features, conformal intervals (90% target, 91.8% covered) and MinT reconciliation, which beat bottom-up at every level.</li>
-            <li>An inventory simulator; the LightGBM policy held about 10% less stock but ran out more often.</li>
-            <li>The agent's guardrail rejects any answer with numbers that are not in the tool outputs.</li>
-          </ul>
-          <p class="chips"><span>Python</span><span>LightGBM</span><span>statsmodels</span><span>MLflow</span><span>FastAPI</span><span>Streamlit</span></p>
-          <p class="links"><a href="https://github.com/jafersathikb48/agentic-demand-forecasting-copilot" rel="noopener">View the code <span aria-hidden="true">↗</span></a></p>
-        </div>
-      </article>
-      <article class="card pj rv" style="--c:#c2185b;--bg:#fdf0f6">
-        <figure class="shot"><img src="assets/work/autonomous-qa-platform-640.webp" srcset="assets/work/autonomous-qa-platform-640.webp 640w, assets/work/autonomous-qa-platform-1200.webp 1200w" sizes="(min-width: 960px) 560px, calc(100vw - 2.5rem)" width="1200" height="675" loading="lazy" decoding="async" alt="Quality dashboard with pass rate by revision, flaky tests and failure clusters"></figure>
-        <div class="card-in">
-          <p class="meta"><span class="tag">Test automation · QA</span></p>
-          <h3 class="h3">Autonomous QA Platform</h3>
-          <p class="kpi"><b class="grad">8.56 s</b> for the Playwright checkout run, vs 17.17 s for Selenium.</p>
-          <p>UI, API and accessibility suites against live sites, with an AI layer that generates tests, heals broken locators and groups failures.</p>
-          <ul class="pts">
-            <li>Generated tests are accepted only if they parse, pass a safety check and pass against the live API.</li>
-            <li>Flaky tests found from run history per git revision; 78.3% mutation score on the utility module.</li>
-            <li>Test strategy, test plan, case workbook and four bug reports written alongside the code.</li>
-          </ul>
-          <p class="chips"><span>Python</span><span>pytest</span><span>Playwright</span><span>Selenium</span><span>Schemathesis</span><span>MCP</span></p>
-          <p class="links"><a href="https://github.com/jafersathikb48/autonomous-qa-platform" rel="noopener">View the code <span aria-hidden="true">↗</span></a></p>
-        </div>
-      </article>
-      <article class="card pj rv" style="--c:#0f766e;--bg:#ecfdf8">
-        <figure class="shot"><img src="assets/work/aegis-rag-640.webp" srcset="assets/work/aegis-rag-640.webp 640w, assets/work/aegis-rag-1200.webp 1200w" sizes="(min-width: 960px) 560px, calc(100vw - 2.5rem)" width="1200" height="675" loading="lazy" decoding="async" alt="AegisRAG answering a question with source passages and confidence scores"></figure>
-        <div class="card-in">
-          <p class="meta"><span class="tag">AI · Security · RAG</span></p>
-          <h3 class="h3">AegisRAG</h3>
-          <p class="kpi"><b class="grad">0 cloud calls</b> to answer a question: answers come from your own files, on your own machine.</p>
-          <p>Private document Q&amp;A. Personal data is redacted before indexing, and every answer shows the passages it came from.</p>
-          <ul class="pts">
-            <li>Ingests text, PDF, images (OCR) and video (frame OCR and transcript) with local models only.</li>
-            <li>Redacts emails, phone numbers, Luhn-checked cards, Aadhaar and PAN; screens uploads for prompt injection.</li>
-            <li>Blocks outbound connections while answering and keeps an HMAC-chained audit log that shows tampering.</li>
-          </ul>
-          <p class="chips"><span>Python</span><span>FastAPI</span><span>sentence-transformers</span><span>Transformers</span><span>faster-whisper</span></p>
-          <p class="links"><a href="https://github.com/jafersathikb48/aegis-rag" rel="noopener">View the code <span aria-hidden="true">↗</span></a></p>
-        </div>
-      </article>
-    </div>
+    <header class="head" data-rise>
+      <p class="kicker"><span>02</span>Selected projects</p>
+      <h2 id="h-work" class="h2">Systems I designed <em>end to end</em></h2>
+      <p class="sub">Each one has tests and a README, and the numbers can be reproduced from the repo.</p>
+    </header>
 
-    <h3 class="h-more rv">More projects</h3>
-    <ul class="grid4">
-      <li class="rv"><a class="mini" href="https://github.com/jafersathikb48/sentinel-ai-gateway" rel="noopener"><span class="mini-n">Sentinel AI Gateway</span><span class="mini-d">Checks every action an AI agent asks for against 14 threat signatures and blocks matches, with MITRE ATLAS and NIST CSF 2.0 references and an audit log.</span><span class="mini-s">Python · FastAPI · SQLite</span></a></li>
-      <li class="rv"><a class="mini" href="https://github.com/jafersathikb48/CreatorReach" rel="noopener"><span class="mini-n">CreatorReach</span><span class="mini-d">Finds YouTube creators and podcasts, scores them, drafts AI pitches and sends outreach within safe limits. Used to collect 5,000+ leads.</span><span class="mini-s">Python · Streamlit · SQLite</span></a></li>
-      <li class="rv"><a class="mini" href="https://github.com/jafersathikb48/hybrid-prediction-reachability" rel="noopener"><span class="mini-n">Hybrid Prediction-Reachability</span><span class="wip">In progress</span><span class="mini-d">Obstacle avoidance for autonomous vehicles: a PPO agent with a reachability safety shield. Its predictor reaches 3.32 m ADE on 23,113 Argoverse 2 vehicles, with learned margins covering 94.3%.</span><span class="mini-s">Python · PyTorch · MetaDrive</span></a></li>
-      <li class="rv"><a class="mini" href="https://github.com/jafersathikb48/smart-medical-equipment-management" rel="noopener"><span class="mini-n">Smart Medical Equipment Management</span><span class="wip">In progress</span><span class="mini-d">Hospital equipment maintenance on Power Platform: Dataverse schema, a canvas app, ten Power Automate flows and Power BI KPIs, checked by 210 automated tests.</span><span class="mini-s">Power Platform · Python</span></a></li>
-    </ul>
+    <article class="case" id="case-dawe" style="--c:#4f46e5;--c2:#06b6d4;--ct:#4338ca;--tint:#eef0ff">
+      <div class="case-copy" data-rise>
+        <p class="case-k"><span class="case-i">01</span><span class="tag">Distributed systems · AI agents</span></p>
+        <h3 class="h3 case-t">Durable Agent Workflow Engine</h3>
+        <p class="case-v">Keeps long-running AI agent workflows alive through crashes, for teams whose agents wait hours on a person's approval.</p>
+        <p class="case-p">Every step goes to an append-only history in PostgreSQL; workers replay it to pick up where they stopped.</p>
+        <p class="case-big"><b>Nothing lost</b><span>when a chaos test kills workers mid-run: no duplicated history, and each effect applied once per idempotency key</span></p>
+        <ul class="pts">
+          <li>Deterministic replay, optimistic concurrency and a detector for workflow code that changed under a running workflow.</li>
+          <li>PostgreSQL task queue with <code>SKIP LOCKED</code>, leases, leader election and per-tenant quotas.</li>
+          <li>Sagas, durable timers, human approval, OpenTelemetry traces, Prometheus metrics and a Grafana dashboard.</li>
+        </ul>
+        <p class="chips"><span>TypeScript</span><span>Node.js</span><span>PostgreSQL</span><span>OpenTelemetry</span><span>Docker</span></p>
+        <p class="lnk"><a href="https://github.com/jafersathikb48/durable-agent-workflow-engine" rel="noopener">See the code<svg class="ico-a" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </div>
+      <div class="case-vis tilt">
+        <figure class="frame"><span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/work/durable-agent-workflow-engine-640.webp" srcset="assets/work/durable-agent-workflow-engine-640.webp 640w, assets/work/durable-agent-workflow-engine-1200.webp 1200w" sizes="(min-width: 1100px) 600px, (min-width: 760px) 52vw, calc(100vw - 3rem)" width="1200" height="675" loading="lazy" decoding="async" alt="Workflow timeline of a support-ticket workflow waiting for human approval"></figure>
+        <figure class="arch" aria-label="Architecture: the API writes history and tasks to PostgreSQL, workers claim tasks, replay history and commit new steps">
+          <svg viewBox="0 0 600 190" role="img" aria-hidden="true">
+            <g class="a-paths">
+              <path d="M110 95H200"/><path d="M290 95H370"/><path d="M450 60 C480 60 480 40 510 40"/><path d="M450 130 C480 130 480 150 510 150"/><path d="M410 60V30H330"/>
+            </g>
+            <g class="a-flow">
+              <path d="M110 95H200"/><path d="M290 95H370"/><path d="M450 60 C480 60 480 40 510 40"/><path d="M450 130 C480 130 480 150 510 150"/>
+            </g>
+            <g class="a-node"><rect x="20" y="72" width="90" height="46" rx="12"/><text x="65" y="92">Web UI</text><text x="65" y="108" class="s">REST · SSE</text></g>
+            <g class="a-node"><rect x="200" y="72" width="90" height="46" rx="12"/><text x="245" y="92">API</text><text x="245" y="108" class="s">quotas</text></g>
+            <g class="a-node a-hot"><rect x="370" y="40" width="80" height="110" rx="14"/><text x="410" y="88">Postgres</text><text x="410" y="104" class="s">history</text><text x="410" y="118" class="s">SKIP LOCKED</text></g>
+            <g class="a-node"><rect x="510" y="18" width="76" height="44" rx="12"/><text x="548" y="37">Worker 1</text><text x="548" y="52" class="s">replay</text></g>
+            <g class="a-node"><rect x="510" y="128" width="76" height="44" rx="12"/><text x="548" y="147">Worker 2</text><text x="548" y="162" class="s">lease</text></g>
+            <g class="a-tag"><rect x="250" y="16" width="80" height="26" rx="13"/><text x="290" y="33">Grafana</text></g>
+            <circle class="a-dot" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M110 95H200 M290 95H370"/></circle>
+            <circle class="a-dot a-dot2" r="4"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M450 60 C480 60 480 40 510 40"/></circle>
+            <circle class="a-dot a-dot2" r="4"><animateMotion dur="2.4s" begin=".4s" repeatCount="indefinite" path="M450 130 C480 130 480 150 510 150"/></circle>
+          </svg>
+        </figure>
+      </div>
+    </article>
+
+    <article class="case case-r" id="case-adfc" style="--c:#06b6d4;--c2:#4f46e5;--ct:#0e7490;--tint:#e9fbfe">
+      <div class="case-copy" data-rise>
+        <p class="case-k"><span class="case-i">02</span><span class="tag">Data science · Forecasting</span></p>
+        <h3 class="h3 case-t">Agentic Demand Forecasting Copilot</h3>
+        <p class="case-v">Tells a retailer what to reorder and when, and answers questions about it in plain language.</p>
+        <p class="case-p">Forecasts daily sales for <b>450 Walmart M5 series</b>, turns them into reorder decisions and serves them through a tool-calling agent.</p>
+        <div class="bars" aria-label="WAPE, lower is better: LightGBM 0.447, ETS 0.461, seasonal naive 0.492">
+          <p class="bars-h">WAPE over 7 rolling folds <span>lower is better</span></p>
+          <div class="bar bar-win" style="--v:.447"><span>LightGBM</span><i></i><b>0.447</b></div>
+          <div class="bar" style="--v:.461"><span>ETS</span><i></i><b>0.461</b></div>
+          <div class="bar" style="--v:.492"><span>Seasonal naive</span><i></i><b>0.492</b></div>
+        </div>
+        <ul class="pts">
+          <li>Conformal intervals (90% target, <b>91.8% covered</b>) and MinT reconciliation, which beat bottom-up at every level.</li>
+          <li>An inventory simulator; the LightGBM policy held about 10% less stock but ran out more often.</li>
+          <li>The agent's guardrail rejects any answer with numbers that aren't in the tool outputs.</li>
+        </ul>
+        <p class="chips"><span>Python</span><span>LightGBM</span><span>statsmodels</span><span>MLflow</span><span>FastAPI</span><span>Streamlit</span></p>
+        <p class="lnk"><a href="https://github.com/jafersathikb48/agentic-demand-forecasting-copilot" rel="noopener">See the code<svg class="ico-a" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </div>
+      <div class="case-vis tilt">
+        <figure class="frame"><span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/work/forecasting-640.webp" srcset="assets/work/forecasting-640.webp 640w, assets/work/forecasting-1200.webp 1200w" sizes="(min-width: 1100px) 600px, (min-width: 760px) 52vw, calc(100vw - 3rem)" width="1200" height="675" loading="lazy" decoding="async" alt="Dashboard showing a 28-day demand forecast with prediction intervals for one Walmart item"></figure>
+        <figure class="arch" aria-label="Pipeline: sales history to features, models, conformal intervals and reconciliation, then the inventory simulator and the agent">
+          <svg viewBox="0 0 600 190" role="img" aria-hidden="true">
+            <g class="a-paths"><path d="M96 95H130"/><path d="M226 95H260"/><path d="M356 95H390"/><path d="M486 95H514"/><path d="M438 118V150H300"/></g>
+            <g class="a-flow"><path d="M96 95H130"/><path d="M226 95H260"/><path d="M356 95H390"/><path d="M486 95H514"/></g>
+            <g class="a-node"><rect x="10" y="72" width="86" height="46" rx="12"/><text x="53" y="92">M5 sales</text><text x="53" y="108" class="s">450 series</text></g>
+            <g class="a-node"><rect x="130" y="72" width="96" height="46" rx="12"/><text x="178" y="92">Features</text><text x="178" y="108" class="s">leakage-safe</text></g>
+            <g class="a-node a-hot"><rect x="260" y="72" width="96" height="46" rx="12"/><text x="308" y="92">LightGBM</text><text x="308" y="108" class="s">ETS · naive</text></g>
+            <g class="a-node"><rect x="390" y="72" width="96" height="46" rx="12"/><text x="438" y="92">Conformal</text><text x="438" y="108" class="s">MinT</text></g>
+            <g class="a-node"><rect x="514" y="72" width="76" height="46" rx="12"/><text x="552" y="92">Agent</text><text x="552" y="108" class="s">guardrail</text></g>
+            <g class="a-tag"><rect x="210" y="137" width="90" height="26" rx="13"/><text x="255" y="154">Inventory sim</text></g>
+            <circle class="a-dot" r="4"><animateMotion dur="3s" repeatCount="indefinite" path="M96 95H130M226 95H260M356 95H390M486 95H514"/></circle>
+          </svg>
+        </figure>
+      </div>
+    </article>
+
+    <article class="case" id="case-aegis" style="--c:#10b981;--c2:#4f46e5;--ct:#047857;--tint:#e8fbf3">
+      <div class="case-copy" data-rise>
+        <p class="case-k"><span class="case-i">03</span><span class="tag">AI · Security · RAG</span></p>
+        <h3 class="h3 case-t">AegisRAG</h3>
+        <p class="case-v">Lets people ask questions about sensitive files without the files ever leaving their machine.</p>
+        <p class="case-p">Local document Q&amp;A: personal data is redacted before indexing, and every answer shows the passages it came from.</p>
+        <p class="case-big"><b><span data-count="0">0</span> cloud calls</b><span>to answer a question: local models only, and outbound Python connections are blocked and logged while answering</span></p>
+        <ul class="pts">
+          <li>Ingests text, PDF, images (OCR) and video (frame OCR and transcript).</li>
+          <li>Redacts 7 kinds of personal data, including Luhn-checked cards, Aadhaar and PAN, and screens uploads for prompt injection.</li>
+          <li>An HMAC-chained audit log that shows tampering.</li>
+        </ul>
+        <p class="chips"><span>Python</span><span>FastAPI</span><span>sentence-transformers</span><span>Transformers</span><span>faster-whisper</span></p>
+        <p class="lnk"><a href="https://github.com/jafersathikb48/aegis-rag" rel="noopener">See the code<svg class="ico-a" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </div>
+      <div class="case-vis tilt">
+        <figure class="frame"><span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/work/aegis-rag-640.webp" srcset="assets/work/aegis-rag-640.webp 640w, assets/work/aegis-rag-1200.webp 1200w" sizes="(min-width: 1100px) 600px, (min-width: 760px) 52vw, calc(100vw - 3rem)" width="1200" height="675" loading="lazy" decoding="async" alt="AegisRAG answering a question with source passages and confidence scores"></figure>
+        <figure class="arch" aria-label="Flow: files are redacted, indexed locally, retrieved and answered with sources, with every step written to an audit log">
+          <svg viewBox="0 0 600 190" role="img" aria-hidden="true">
+            <g class="a-paths"><path d="M96 80H130"/><path d="M226 80H260"/><path d="M356 80H390"/><path d="M486 80H514"/><path d="M308 103V140"/></g>
+            <g class="a-flow"><path d="M96 80H130"/><path d="M226 80H260"/><path d="M356 80H390"/><path d="M486 80H514"/></g>
+            <g class="a-node"><rect x="10" y="57" width="86" height="46" rx="12"/><text x="53" y="77">Files</text><text x="53" y="93" class="s">PDF · OCR · video</text></g>
+            <g class="a-node a-hot"><rect x="130" y="57" width="96" height="46" rx="12"/><text x="178" y="77">Redact PII</text><text x="178" y="93" class="s">7 kinds</text></g>
+            <g class="a-node"><rect x="260" y="57" width="96" height="46" rx="12"/><text x="308" y="77">Local index</text><text x="308" y="93" class="s">embeddings</text></g>
+            <g class="a-node"><rect x="390" y="57" width="96" height="46" rx="12"/><text x="438" y="77">Retrieve</text><text x="438" y="93" class="s">no network</text></g>
+            <g class="a-node"><rect x="514" y="57" width="76" height="46" rx="12"/><text x="552" y="77">Answer</text><text x="552" y="93" class="s">+ sources</text></g>
+            <g class="a-tag"><rect x="248" y="140" width="120" height="26" rx="13"/><text x="308" y="157">HMAC audit log</text></g>
+            <circle class="a-dot" r="4"><animateMotion dur="3s" repeatCount="indefinite" path="M96 80H130M226 80H260M356 80H390M486 80H514"/></circle>
+          </svg>
+        </figure>
+      </div>
+    </article>
+
+    <article class="case case-r" id="case-aqp" style="--c:#ff6b35;--c2:#ec4899;--ct:#c2410c;--tint:#fff2ec">
+      <div class="case-copy" data-rise>
+        <p class="case-k"><span class="case-i">04</span><span class="tag">Test automation · QA</span></p>
+        <h3 class="h3 case-t">Autonomous QA Platform</h3>
+        <p class="case-v">Catches broken pages and APIs before users do, and repairs stale locators on its own.</p>
+        <p class="case-p">UI, API and accessibility suites against live sites, plus an AI layer that writes tests, heals locators and groups failures. <b>Playwright ran checkout 2× faster</b> than Selenium.</p>
+        <div class="bars bars-time" aria-label="Checkout run time, lower is better: Playwright 8.56 seconds, Selenium 17.17 seconds">
+          <p class="bars-h">Checkout run <span>lower is better</span></p>
+          <div class="bar bar-win" style="--v:.4986"><span>Playwright</span><i></i><b>8.56 s</b></div>
+          <div class="bar" style="--v:1"><span>Selenium</span><i></i><b>17.17 s</b></div>
+        </div>
+        <ul class="pts">
+          <li>Generated tests are accepted only if they parse, pass a safety check and pass against the live API.</li>
+          <li>Flaky tests found from run history per git revision; <b>78.3% mutation score</b> on the utility module.</li>
+          <li>Test strategy, test plan, case workbook and four bug reports written alongside the code.</li>
+        </ul>
+        <p class="chips"><span>Python</span><span>pytest</span><span>Playwright</span><span>Selenium</span><span>Schemathesis</span><span>MCP</span></p>
+        <p class="lnk"><a href="https://github.com/jafersathikb48/autonomous-qa-platform" rel="noopener">See the code<svg class="ico-a" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </div>
+      <div class="case-vis tilt">
+        <figure class="frame"><span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/work/autonomous-qa-platform-640.webp" srcset="assets/work/autonomous-qa-platform-640.webp 640w, assets/work/autonomous-qa-platform-1200.webp 1200w" sizes="(min-width: 1100px) 600px, (min-width: 760px) 52vw, calc(100vw - 3rem)" width="1200" height="675" loading="lazy" decoding="async" alt="Quality dashboard with pass rate by revision, flaky tests and failure clusters"></figure>
+        <figure class="arch" aria-label="Loop: an AI generator proposes tests, which pass a safety check and a live API run before joining the suite; results per git revision feed flaky detection">
+          <svg viewBox="0 0 600 190" role="img" aria-hidden="true">
+            <g class="a-paths"><path d="M106 70H140"/><path d="M236 70H270"/><path d="M366 70H400"/><path d="M448 93V128H366"/><path d="M270 128H236"/><path d="M140 128H58V93"/></g>
+            <g class="a-flow"><path d="M106 70H140"/><path d="M236 70H270"/><path d="M366 70H400"/><path d="M448 93V128H366"/><path d="M270 128H236"/><path d="M140 128H58V93"/></g>
+            <g class="a-node a-hot"><rect x="10" y="47" width="96" height="46" rx="12"/><text x="58" y="67">Generator</text><text x="58" y="83" class="s">AI proposes</text></g>
+            <g class="a-node"><rect x="140" y="47" width="96" height="46" rx="12"/><text x="188" y="67">Safety check</text><text x="188" y="83" class="s">parse · rules</text></g>
+            <g class="a-node"><rect x="270" y="47" width="96" height="46" rx="12"/><text x="318" y="67">Live API</text><text x="318" y="83" class="s">must pass</text></g>
+            <g class="a-node"><rect x="400" y="47" width="96" height="46" rx="12"/><text x="448" y="67">Suite</text><text x="448" y="83" class="s">UI · API · a11y</text></g>
+            <g class="a-node"><rect x="270" y="105" width="96" height="46" rx="12"/><text x="318" y="125">Runs</text><text x="318" y="141" class="s">per revision</text></g>
+            <g class="a-node"><rect x="140" y="105" width="96" height="46" rx="12"/><text x="188" y="125">Flaky finder</text><text x="188" y="141" class="s">clusters</text></g>
+            <circle class="a-dot" r="4"><animateMotion dur="4s" repeatCount="indefinite" path="M106 70H140M236 70H270M366 70H400M448 93V128H366M270 128H236M140 128H58V93"/></circle>
+          </svg>
+        </figure>
+      </div>
+    </article>
+
+    <div class="more" id="all-projects">
+      <div class="more-head" data-rise>
+        <h3 class="h3">Every public project</h3>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" class="fchip on" data-f="all" aria-pressed="true">All <i>10</i></button>
+          <button type="button" class="fchip" data-f="ai" aria-pressed="false">AI &amp; ML</button>
+          <button type="button" class="fchip" data-f="backend" aria-pressed="false">Backend</button>
+          <button type="button" class="fchip" data-f="full" aria-pressed="false">Full-stack</button>
+          <button type="button" class="fchip" data-f="sec" aria-pressed="false">Security</button>
+          <button type="button" class="fchip" data-f="qa" aria-pressed="false">Testing</button>
+        </div>
+      </div>
+      <ul class="grid" id="grid">
+        <li class="pc" data-cat="backend ai"><a href="https://github.com/jafersathikb48/durable-agent-workflow-engine" rel="noopener"><span class="pc-img"><img src="assets/work/durable-agent-workflow-engine-640.webp" width="640" height="360" loading="lazy" decoding="async" alt=""></span><span class="pc-b"><span class="pc-n">Durable Agent Workflow Engine</span><span class="pc-d">Temporal-style durable workflows for long-running AI agents on PostgreSQL.</span><span class="pc-s">TypeScript · PostgreSQL · OpenTelemetry</span></span></a></li>
+        <li class="pc" data-cat="ai backend"><a href="https://github.com/jafersathikb48/agentic-demand-forecasting-copilot" rel="noopener"><span class="pc-img"><img src="assets/work/forecasting-chat-640.webp" width="640" height="360" loading="lazy" decoding="async" alt=""></span><span class="pc-b"><span class="pc-n">Demand Forecasting Copilot</span><span class="pc-d">Forecasts, reorder decisions and a tool-calling agent that only quotes tool outputs.</span><span class="pc-s">Python · LightGBM · FastAPI</span></span></a></li>
+        <li class="pc" data-cat="ai sec"><a href="https://github.com/jafersathikb48/aegis-rag" rel="noopener"><span class="pc-img"><img src="assets/work/aegis-rag-640.webp" width="640" height="360" loading="lazy" decoding="async" alt=""></span><span class="pc-b"><span class="pc-n">AegisRAG</span><span class="pc-d">Local document Q&amp;A with PII redaction, sources and a tamper-evident audit log.</span><span class="pc-s">Python · FastAPI · Transformers</span></span></a></li>
+        <li class="pc" data-cat="qa ai"><a href="https://github.com/jafersathikb48/autonomous-qa-platform" rel="noopener"><span class="pc-img"><img src="assets/work/autonomous-qa-platform-640.webp" width="640" height="360" loading="lazy" decoding="async" alt=""></span><span class="pc-b"><span class="pc-n">Autonomous QA Platform</span><span class="pc-d">UI, API and accessibility suites with AI test generation and flaky-test detection.</span><span class="pc-s">Python · Playwright · pytest</span></span></a></li>
+        <li class="pc" data-cat="sec backend"><a href="https://github.com/jafersathikb48/sentinel-ai-gateway" rel="noopener"><span class="pc-img"><img src="assets/work/sentinel-ai-gateway-640.webp" width="640" height="360" loading="lazy" decoding="async" alt=""></span><span class="pc-b"><span class="pc-n">Sentinel AI Gateway</span><span class="pc-d">Checks every action an AI agent asks for against 14 threat signatures, mapped to MITRE ATLAS and NIST CSF 2.0.</span><span class="pc-s">Python · FastAPI · SQLite</span></span></a></li>
+        <li class="pc" data-cat="full qa"><a href="https://github.com/jafersathikb48/smart-medical-equipment-management" rel="noopener"><span class="pc-img"><img src="assets/work/smart-medical-640.webp" width="640" height="360" loading="lazy" decoding="async" alt=""></span><span class="pc-b"><span class="pc-n">Smart Medical Equipment Management <em class="wip">In progress</em></span><span class="pc-d">Hospital equipment maintenance on Power Platform: Dataverse, a canvas app, 10 flows and Power BI, with 210 tests.</span><span class="pc-s">Power Platform · Python</span></span></a></li>
+        <li class="pc" data-cat="full"><a href="https://github.com/jafersathikb48/yutira-event-platform" rel="noopener"><span class="pc-img"><img src="assets/work/yutira-event-platform-640.webp" width="640" height="360" loading="lazy" decoding="async" alt=""></span><span class="pc-b"><span class="pc-n">Yutira Event Platform</span><span class="pc-d">Registrations, abstracts and an admin dashboard for a national symposium: 242 registrations.</span><span class="pc-s">Next.js · MongoDB · Vitest</span></span></a></li>
+        <li class="pc" data-cat="full backend"><a href="https://github.com/jafersathikb48/forge-inventory" rel="noopener"><span class="pc-img"><img src="assets/work/forge-inventory-640.webp" width="640" height="360" loading="lazy" decoding="async" alt=""></span><span class="pc-b"><span class="pc-n">Forge Inventory</span><span class="pc-d">Orders and inventory with BOM expansion and stock deducted in one locked transaction.</span><span class="pc-s">PHP · Laravel · MySQL</span></span></a></li>
+        <li class="pc pc-x-on" data-cat="ai full"><a href="https://github.com/jafersathikb48/CreatorReach" rel="noopener"><span class="pc-img"><img src="assets/work/creatorreach-640.webp" width="640" height="360" loading="lazy" decoding="async" alt=""></span><span class="pc-b"><span class="pc-n">CreatorReach</span><span class="pc-d">Finds creators and podcasts, scores them and drafts pitches. One run saved <b>5,525 leads</b> in 19 countries, 255 of them priority A.</span><span class="pc-s">Python · Streamlit · SQLite</span></span></a><a class="pc-x" href="https://github.com/jafersathikb48/CreatorReach/blob/main/docs/leads-summary.xlsx" rel="noopener">See the 5,525-lead run<svg class="ico-a" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li class="pc" data-cat="ai"><a href="https://github.com/jafersathikb48/hybrid-prediction-reachability" rel="noopener"><span class="pc-img"><img src="assets/work/hybrid-640.webp" width="640" height="360" loading="lazy" decoding="async" alt=""></span><span class="pc-b"><span class="pc-n">Hybrid Prediction-Reachability <em class="wip">In progress</em></span><span class="pc-d">A PPO driving agent with a reachability safety shield: 993 of 1,000 test episodes reached the goal.</span><span class="pc-s">Python · PyTorch · MetaDrive</span></span></a></li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <section class="sec" id="open-source" aria-labelledby="h-os">
   <div class="wrap">
-    <div class="head rv">
-      <p class="eyebrow">Open source</p>
-      <h2 id="h-os" class="h2">Fixes sent <span class="grad">upstream</span></h2>
-      <p class="sub">Small, careful changes to projects other people rely on.</p>
-    </div>
-    <ul class="grid2 prs">
-      <li class="rv"><a class="pr" href="https://github.com/mdn/content/pull/46869" rel="noopener"><span class="pr-top"><span class="st st-ok">Merged</span><span class="pr-num">#46869</span></span><span class="pr-repo">mdn/content</span><span class="pr-d">Fixed a misleading code comment in the Vibration API example.</span></a></li>
-      <li class="rv"><a class="pr" href="https://github.com/chrisbottin/xml-parser/pull/79" rel="noopener"><span class="pr-top"><span class="st st-ok">Merged</span><span class="pr-num">#79</span></span><span class="pr-repo">chrisbottin/xml-parser</span><span class="pr-d">Avoided quadratic prefix checks during parsing.</span></a></li>
-      <li class="rv"><a class="pr" href="https://github.com/usebruno/bruno/pull/10097" rel="noopener"><span class="pr-top"><span class="st st-rev">In review</span><span class="pr-num">#10097</span></span><span class="pr-repo">usebruno/bruno</span><span class="pr-d">Render large HTML responses in full by upgrading xml-formatter.</span></a></li>
-      <li class="rv"><a class="pr" href="https://github.com/grafana/grafana/pull/141065" rel="noopener"><span class="pr-top"><span class="st st-rev">In review</span><span class="pr-num">#141065</span></span><span class="pr-repo">grafana/grafana</span><span class="pr-d">Fix misaligned rows in “Time series to table” when a frame lacks the time field.</span></a></li>
+    <header class="head" data-rise>
+      <p class="kicker"><span>03</span>Open source</p>
+      <h2 id="h-os" class="h2">Fixes sent <em>upstream</em></h2>
+      <p class="sub">Small, tested fixes to tools other developers use every day.</p>
+    </header>
+    <ul class="prs">
+      <li class="pr pr-hero" data-rise>
+        <a href="https://github.com/chrisbottin/xml-parser/pull/79" rel="noopener">
+          <span class="pr-top"><span class="badge b-ok">Merged</span><span class="pr-repo">chrisbottin/xml-parser <i>#79</i></span></span>
+          <span class="pr-t">Avoid quadratic prefix checks during parsing</span>
+          <span class="pr-d">The parser checked prefixes with <code>indexOf</code>, which scanned the rest of the input on every tag, so parse time grew with the square of the document size. I switched it to <code>startsWith</code> and added regression tests.</span>
+          <span class="pr-meta"><span><b>+95</b> −1 lines</span><span><b>66</b> tests passing</span><span>The new regression test fails on the old code</span></span>
+          <span class="diff" aria-hidden="true"><span class="d-del">- if (xml.indexOf(prefix) === 0)</span><span class="d-add">+ if (xml.startsWith(prefix))</span></span>
+          <span class="speed" aria-label="Parsing a 7 MB document: about 65 seconds before, about 1 second after">
+            <span class="sp-row"><span class="sp-l">Before</span><span class="sp-bar sp-old"><i></i></span><span class="sp-v">~65 s</span></span>
+            <span class="sp-row"><span class="sp-l">After</span><span class="sp-bar sp-new"><i></i></span><span class="sp-v">~1 s</span></span>
+            <span class="sp-cap">Time to parse a 7 MB document</span>
+          </span>
+        </a>
+      </li>
+      <li class="pr" data-rise><a href="https://github.com/usebruno/bruno/pull/10097" rel="noopener"><span class="pr-top"><span class="badge b-rev">In review</span><span class="pr-repo">usebruno/bruno <i>#10097</i></span></span><span class="pr-t">Render large HTML responses in full by upgrading xml-formatter</span><span class="pr-d">A 5 MB HTML response froze the API client. The upgrade pulls in my xml-parser fix, so the full response formats quickly again.</span></a></li>
+      <li class="pr" data-rise><a href="https://github.com/grafana/grafana/pull/141065" rel="noopener"><span class="pr-top"><span class="badge b-rev">In review</span><span class="pr-repo">grafana/grafana <i>#141065</i></span></span><span class="pr-t">Fix misaligned rows in “Time series to table”</span><span class="pr-d">When the chosen time field existed in only some frames, sparklines ended up next to another series' labels. Those frames now fall back to their first time field.</span></a></li>
+      <li class="pr" data-rise><a href="https://github.com/mdn/content/pull/46869" rel="noopener"><span class="pr-top"><span class="badge b-ok">Merged</span><span class="pr-repo">mdn/content <i>#46869</i></span></span><span class="pr-t">Fix a misleading code comment in the Vibration API example</span><span class="pr-d">MDN Web Docs is the reference most web developers read.</span></a></li>
     </ul>
   </div>
 </section>
 
 <section class="sec sec-tint" id="skills" aria-labelledby="h-sk">
   <div class="wrap">
-    <div class="head rv">
-      <p class="eyebrow">Skills</p>
-      <h2 id="h-sk" class="h2">What I <span class="grad">work with</span></h2>
-    </div>
-    <dl class="skills">
-      <div class="sk rv" style="--c:#5b2cf6"><dt>Languages</dt><dd><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>PHP</span><span>SQL</span></dd></div>
-      <div class="sk rv" style="--c:#c2185b"><dt>Backend &amp; web</dt><dd><span>FastAPI</span><span>Node.js</span><span>Next.js</span><span>React</span><span>Laravel</span></dd></div>
-      <div class="sk rv" style="--c:#0369a1"><dt>Data &amp; ML</dt><dd><span>pandas</span><span>scikit-learn</span><span>LightGBM</span><span>statsmodels</span><span>PyTorch</span><span>MLflow</span></dd></div>
-      <div class="sk rv" style="--c:#0f766e"><dt>Databases</dt><dd><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>SQLite</span></dd></div>
-      <div class="sk rv" style="--c:#5b2cf6"><dt>Testing</dt><dd><span>pytest</span><span>Playwright</span><span>Selenium</span><span>Vitest</span><span>PHPUnit</span></dd></div>
-      <div class="sk rv" style="--c:#c2185b"><dt>Delivery</dt><dd><span>Docker</span><span>GitHub Actions</span><span>OpenTelemetry</span><span>Prometheus</span><span>Grafana</span></dd></div>
-      <div class="sk rv" style="--c:#0369a1"><dt>Low-code</dt><dd><span>Power Apps</span><span>Power Automate</span><span>Dataverse</span><span>Power BI</span></dd></div>
-    </dl>
+    <header class="head" data-rise>
+      <p class="kicker"><span>04</span>Skills</p>
+      <h2 id="h-sk" class="h2">What I <em>work with</em></h2>
+      <p class="sub">Grouped by what I use them for, with the projects where they show up.</p>
+    </header>
+    <ul class="skills">
+      <li class="sk" data-rise style="--c:#4f46e5"><svg class="ico draw"><use href="#i-code"/></svg><h3>Languages</h3><p class="chips"><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>PHP</span><span>SQL</span></p><p class="sk-u">Across all ten projects</p></li>
+      <li class="sk" data-rise style="--c:#06b6d4"><svg class="ico draw"><use href="#i-server"/></svg><h3>Backend &amp; web</h3><p class="chips"><span>FastAPI</span><span>Node.js</span><span>Next.js</span><span>React</span><span>Laravel</span></p><p class="sk-u">DAWE · Yutira · Forge · AegisRAG</p></li>
+      <li class="sk" data-rise style="--c:#10b981"><svg class="ico draw"><use href="#i-chart"/></svg><h3>Data &amp; ML</h3><p class="chips"><span>pandas</span><span>scikit-learn</span><span>LightGBM</span><span>statsmodels</span><span>PyTorch</span><span>MLflow</span></p><p class="sk-u">Forecasting copilot · driving agent</p></li>
+      <li class="sk" data-rise style="--c:#ec4899"><svg class="ico draw"><use href="#i-db"/></svg><h3>Databases</h3><p class="chips"><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>SQLite</span></p><p class="sk-u">DAWE · Forge · Yutira · Sentinel</p></li>
+      <li class="sk" data-rise style="--c:#ff6b35"><svg class="ico draw"><use href="#i-check"/></svg><h3>Testing</h3><p class="chips"><span>pytest</span><span>Playwright</span><span>Selenium</span><span>Vitest</span><span>PHPUnit</span></p><p class="sk-u">QA platform · Yutira · Forge</p></li>
+      <li class="sk" data-rise style="--c:#4f46e5"><svg class="ico draw"><use href="#i-ship"/></svg><h3>Delivery &amp; observability</h3><p class="chips"><span>Docker</span><span>GitHub Actions</span><span>OpenTelemetry</span><span>Prometheus</span><span>Grafana</span></p><p class="sk-u">DAWE · GitHub Actions CI</p></li>
+      <li class="sk" data-rise style="--c:#06b6d4"><svg class="ico draw"><use href="#i-flow"/></svg><h3>Low-code</h3><p class="chips"><span>Power Apps</span><span>Power Automate</span><span>Dataverse</span><span>Power BI</span></p><p class="sk-u">Smart Medical Equipment</p></li>
+      <li class="sk" data-rise style="--c:#ec4899"><svg class="ico draw"><use href="#i-branch"/></svg><h3>Practices</h3><p class="chips"><span>Event sourcing</span><span>ADRs</span><span>Chaos tests</span><span>Mutation tests</span><span>Backtesting</span></p><p class="sk-u">DAWE · QA platform · Forecasting</p></li>
+    </ul>
   </div>
 </section>
 
-<section class="sec" id="about" aria-labelledby="h-about">
-  <div class="wrap about">
-    <div class="about-main rv">
-      <p class="eyebrow">About</p>
-      <h2 id="h-about" class="h2">From civil engineering <span class="grad">to software</span></h2>
-      <p>I moved into software after a diploma in civil engineering. What I enjoy most is going from a vague problem to something people actually use.</p>
-      <p>I start from the people who have the problem and write down the trade-offs before writing code, as architecture decision records when it matters. I test as I go, with unit, API and UI suites, rolling backtests, chaos and mutation tests. And I package things so others can run them: CI on every push, Docker Compose, a Windows installer, and READMEs that say what doesn't work yet.</p>
-    </div>
-    <div class="card lead rv">
-      <h3 class="b-k">Leadership</h3>
-      <ul class="lead-list">
-        <li><b>Panel Head Coordinator</b><span>Scheduled faculty panels and student teams for the final-year B.Tech IT project reviews at PSG Tech.</span></li>
-        <li><b>IEEE Students Chapter, PSG Tech</b><span>Led promotional video strategy for Srishti, the national-level technical symposium.</span></li>
-        <li><b>Niral Thiruvizha 3.0</b><span>Idea pitch selected among the top 1,000 under TNSDC Naan Mudhalvan.</span></li>
-      </ul>
-    </div>
+<section class="sec" id="about" aria-labelledby="h-how">
+  <div class="wrap">
+    <header class="head" data-rise>
+      <p class="kicker"><span>05</span>How I work</p>
+      <h2 id="h-how" class="h2">From problem to <em>production</em></h2>
+      <p class="sub">I moved into software after a diploma in civil engineering. What I enjoy most is going from a vague problem to something people actually use.</p>
+    </header>
+    <ol class="how" data-how>
+      <li class="hw" data-rise style="--c:#06b6d4;--ct:#0e7490">
+        <svg class="ico draw"><use href="#i-search"/></svg>
+        <p class="hw-n">01</p><h3>Understand</h3>
+        <p>I start from the people who have the problem and write the trade-offs down before any code.</p>
+        <p class="hw-ex">For IT Core Solutions the rule that mattered: two orders must never oversell the same material.</p>
+      </li>
+      <li class="hw" data-rise style="--c:#8b5cf6;--ct:#6d28d9">
+        <svg class="ico draw"><use href="#i-flow"/></svg>
+        <p class="hw-n">02</p><h3>Design</h3>
+        <p>I design the data model, APIs and failure cases first, with decision records for the big calls.</p>
+        <p class="hw-ex">The workflow engine's architecture decision records explain each major choice.</p>
+      </li>
+      <li class="hw" data-rise style="--c:#4f46e5;--ct:#4338ca">
+        <svg class="ico draw"><use href="#i-blocks"/></svg>
+        <p class="hw-n">03</p><h3>Build</h3>
+        <p>I build in small, readable steps with tests alongside, so every change is easy to review.</p>
+        <p class="hw-ex">Forge deducts stock in one locked transaction, covered by PHPUnit tests.</p>
+      </li>
+      <li class="hw" data-rise style="--c:#10b981;--ct:#047857">
+        <svg class="ico draw"><use href="#i-check"/></svg>
+        <p class="hw-n">04</p><h3>Test</h3>
+        <p>Unit, API and UI suites, rolling backtests, chaos and mutation tests, so the numbers I quote hold up.</p>
+        <p class="hw-ex">A chaos test kills DAWE workers mid-run; the QA tools score <b>78.3%</b> under mutation.</p>
+      </li>
+      <li class="hw" data-rise style="--c:#ff6b35;--ct:#c2410c">
+        <svg class="ico draw"><use href="#i-rocket"/></svg>
+        <p class="hw-n">05</p><h3>Deploy</h3>
+        <p>CI on every push, Docker Compose and clear READMEs, so anyone can run a project in minutes.</p>
+        <p class="hw-ex">Yutira ran on the college domain through the event; Sentinel has a one-step Windows installer build.</p>
+      </li>
+    </ol>
+
+    <article class="card edu" data-rise>
+      <svg class="ico draw" style="--c:#4f46e5"><use href="#i-cap"/></svg>
+      <h3 class="card-h">Education</h3>
+      <ol class="edu-t">
+        <li><p class="edu-y">2027</p><div><b>B.Tech, Information Technology</b><span>PSG College of Technology, Coimbatore · expected 2027</span></div></li>
+        <li><p class="edu-y">2023</p><div><b>Diploma, Civil Engineering</b><span>Al-Ameen Polytechnic College, Erode · <strong>95%</strong></span></div></li>
+        <li><p class="edu-y">School</p><div><b>SSLC</b><span>SSVM Matriculation Higher Secondary School, Mettupalayam</span></div></li>
+      </ol>
+    </article>
+  </div>
+</section>
+
+<section class="sec sec-tint" id="achievements" aria-labelledby="h-ach">
+  <div class="wrap">
+    <header class="head" data-rise>
+      <p class="kicker"><span>06</span>Leadership &amp; achievements</p>
+      <h2 id="h-ach" class="h2">Beyond <em>the code</em></h2>
+      <p class="sub">Coordinating people, telling a story on camera and competing.</p>
+    </header>
+    <ul class="ach">
+      <li class="ac" data-rise style="--c:#4f46e5;--ct:#4338ca"><svg class="ico draw" aria-hidden="true"><use href="#i-users"/></svg><p class="ac-k">Leadership</p><h3>Panel Head Coordinator</h3><p class="ac-o">Final Year Project Reviews, PSG College of Technology</p><p>Scheduled and coordinated faculty panels and student teams for the final-year B.Tech IT reviews.</p></li>
+      <li class="ac" data-rise style="--c:#ec4899;--ct:#be185d"><svg class="ico draw" aria-hidden="true"><use href="#i-flow"/></svg><p class="ac-k">Media lead</p><h3>IEEE Students Chapter</h3><p class="ac-o">PSG College of Technology</p><p>Led promotional video strategy and videography for Srishti, the national-level technical symposium.</p></li>
+      <li class="ac" data-rise style="--c:#06b6d4;--ct:#0e7490"><svg class="ico draw" aria-hidden="true"><use href="#i-rocket"/></svg><p class="ac-k">Top 1,000</p><h3>Niral Thiruvizha 3.0</h3><p class="ac-o">TNSDC Naan Mudhalvan</p><p>Idea pitch selected among the Top 1,000 under TNSDC Naan Mudhalvan.</p></li>
+      <li class="ac" data-rise style="--c:#ff6b35;--ct:#c2410c"><svg class="ico draw" aria-hidden="true"><use href="#i-medal"/></svg><p class="ac-k">Runner-up</p><h3>Under-17 Zonal Badminton</h3><p class="ac-o">Tamil Nadu School Education Department</p><p>Doubles runner-up.</p></li>
+    </ul>
   </div>
 </section>
 
 <section class="contact" id="contact" aria-labelledby="h-contact">
   <div class="wrap">
-    <div class="panel rv">
-      <p class="eyebrow eyebrow-w">Contact</p>
-      <h2 id="h-contact" class="h2">Hiring for an internship or a junior role? Let's talk.</h2>
-      <a class="mail" href="mailto:jafersathikb48@gmail.com">jafersathikb48@gmail.com</a>
+    <div class="panel" data-rise>
+      <div class="panel-mesh" aria-hidden="true"></div>
+      <p class="kicker kicker-w"><span>07</span>Contact</p>
+      <h2 id="h-contact" class="h2">Hiring for an internship or a junior role? <em>Let's talk.</em></h2>
+      <p class="panel-s">Open to internships and freelance work now, and full-time roles from 2027. Based in Coimbatore, India.</p>
+      <div class="mailrow">
+        <a class="mail" href="mailto:jafersathikb48@gmail.com">jafersathikb48<wbr>@gmail.com</a>
+        <button type="button" class="copy" data-copy="jafersathikb48@gmail.com"><span class="copy-a">Copy</span><span class="copy-b" aria-live="polite"></span></button>
+      </div>
       <div class="cta">
-        <a class="pill pill-w" href="mailto:jafersathikb48@gmail.com">Send an email</a>
-        <a class="pill pill-wl" href="https://www.linkedin.com/in/jafersathikb48" rel="noopener">LinkedIn</a>
-        <a class="pill pill-wl" href="https://github.com/jafersathikb48" rel="noopener">GitHub</a>
+        <a class="btn btn-white magnet" href="mailto:jafersathikb48@gmail.com"><svg class="ico-s" aria-hidden="true"><use href="#i-mail"/></svg><span>Email me</span></a>
+        <a class="btn btn-glass magnet" href="https://www.linkedin.com/in/jafersathikb48" rel="noopener"><svg class="ico-s" aria-hidden="true"><use href="#i-in"/></svg><span>LinkedIn</span></a>
+        <a class="btn btn-glass magnet" href="https://github.com/jafersathikb48" rel="noopener"><svg class="ico-s" aria-hidden="true"><use href="#i-gh"/></svg><span>GitHub</span></a>
       </div>
     </div>
   </div>
@@ -278,5 +518,6 @@
 
 <footer class="foot"><div class="wrap foot-in"><span>© 2026 Jafer Sathik B · Coimbatore, India</span><span class="foot-l"><a href="mailto:jafersathikb48@gmail.com">Email</a><a href="https://www.linkedin.com/in/jafersathikb48" rel="noopener">LinkedIn</a><a href="https://github.com/jafersathikb48" rel="noopener">GitHub</a><a href="https://github.com/jafersathikb48/portfolio" rel="noopener">Source</a></span></div></footer>
 <script src="assets/site.js" defer></script>
+<script src="assets/hero.js" type="module"></script>
 </body>
 </html>
