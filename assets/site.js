@@ -42,35 +42,63 @@
   /* ---- hero: stages, autoplay, rail ---- */
   var hero = $("#hero"), stage = $(".stage"), motto = $$(".motto li"), railS = $("#rail-s");
   var names = ["Understand", "Design", "Build", "Test", "Deploy"], hues = ["#06b6d4", "#8b5cf6", "#4f46e5", "#10b981", "#ff6b35"], LAST = names.length - 1;
-  var curStage = -1, scrolled = false, auto = !calm;
+  var curStage = -1, auto = !calm;
   function setStage(i) {
     if (i === curStage) return;
     var first = curStage < 0; curStage = i;
     motto.forEach(function (li, k) {
       var on = k === i;
       li.classList.toggle("on", on);
-      li.querySelector("button").setAttribute("aria-pressed", on ? "true" : "false");
       li.classList.remove("wave");
       if (on && !first) requestAnimationFrame(function () { requestAnimationFrame(function () { li.classList.add("wave"); }); });
     });
     if (railS) railS.textContent = names[i];
     stage.style.setProperty("--hc", hues[i]);
+    stage.style.setProperty("--hp", (i / LAST).toFixed(3));
   }
-  // each stage holds for a moment, then morphs into the next
-  function stageFromP(p) {
-    var x = clamp((p - 0.03) / 0.94, 0, 1) * LAST, k = Math.min(LAST - 1, Math.floor(x));
-    return k + smooth((x - k - 0.22) / 0.56);
+  // each stage word links to its card in "How I work"; hover or focus previews its shape
+  var fine = W.matchMedia && W.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  function hold(k) {
+    H.m = k; setStage(k); if (W.__heroRender) W.__heroRender();
+    if (!calm) { auto = false; clearTimeout(resume); }
   }
-  var stageP = [0.02, 0.265, 0.5, 0.735, 0.98];
+  function release(k) { if (!calm) { clearTimeout(resume); resume = setTimeout(function () { startAuto(k); }, 2500); } }
   motto.forEach(function (li, k) {
-    li.querySelector("button").addEventListener("click", function () {
-      auto = false;
-      if (calm || !pinned()) { H.m = k; setStage(k); if (W.__heroRender) W.__heroRender(); return; }
-      var r = hero.getBoundingClientRect(), span = hero.offsetHeight - innerHeight;
-      W.scrollTo({ top: W.scrollY + r.top + span * stageP[k], behavior: "smooth" });
+    var a = li.querySelector("a"), card = doc.querySelector(a.getAttribute("href"));
+    if (fine) {
+      a.addEventListener("mouseenter", function () { hold(k); });
+      a.addEventListener("mouseleave", function () { release(k); });
+    }
+    a.addEventListener("focus", function () { hold(k); });
+    a.addEventListener("blur", function () { release(k); });
+    a.addEventListener("click", function (e) {
+      if (!card) return;
+      e.preventDefault();
+      hold(k); release(k);
+      card.classList.remove("flash");
+      // sections further down only lay out as they near the screen, so the
+      // target can move while scrolling: keep correcting until the card is in place
+      var tries = 0, lastTop = null;
+      (function go() {
+        card.scrollIntoView({ behavior: calm || tries > 1 ? "auto" : "smooth", block: "start" });
+        var t0 = performance.now();
+        (function settle() {
+          var top = card.getBoundingClientRect().top;
+          var dt = performance.now() - t0;
+          if (dt > 160 && lastTop !== null && Math.abs(top - lastTop) < 0.5 || dt > 1600) {
+            var want = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+            if (Math.abs(top - want - 16) > 6 && ++tries < 5) { lastTop = null; return go(); }
+            card.focus({ preventScroll: true });
+            card.classList.add("flash");
+            setTimeout(function () { card.classList.remove("flash"); }, 1600);
+            return;
+          }
+          lastTop = top; requestAnimationFrame(settle);
+        })();
+      })();
     });
   });
-  function pinned() { return hero.offsetHeight > innerHeight * 1.3; }
+  var resume = 0;
   setStage(0);
 
   /* ---- nav: solid bar, progress, scroll-spy, indicator ---- */
@@ -116,17 +144,8 @@
     prog.style.setProperty("--sp", max > 0 ? (y / max).toFixed(4) : 0);
 
     // hero progress
-    var hr = hero.getBoundingClientRect(), span = hero.offsetHeight - vh;
-    var p = span > 0 ? clamp(-hr.top / span, 0, 1) : 0;
-    H.p = p; stage.style.setProperty("--hp", p.toFixed(4));
-    H.visible = hr.bottom > 0;
-    if (!calm) {
-      if (p > 0.004 && !scrolled) { scrolled = true; auto = false; }
-      if (!auto) {
-        if (pinned()) H.m = stageFromP(p);
-        setStage(Math.round(clamp(H.m, 0, LAST)));
-      }
-    }
+    var hr = hero.getBoundingClientRect();
+    H.p = 0; H.visible = hr.bottom > 0;
 
     // spy
     var line = vh * 0.4, hit = null;
@@ -179,20 +198,36 @@
   addEventListener("resize", kick, { passive: true });
   kick();
 
-  // autoplay through the stages until the visitor scrolls
-  if (!calm) {
-    (function autoplay(now) {
+  // the hero loops through the stages on its own; it never holds the page scroll
+  var autoFrom = 0, autoAt = 0;
+  function startAuto(from) { autoFrom = from || 0; autoAt = 0; auto = true; requestAnimationFrame(autoplay); }
+  function autoplay(now) {
       if (!auto) return;
-      if (H.liveAt && now > H.liveAt + 1800) {
-        var t = (now - H.liveAt - 1800) / 1000, per = 3;
+      if (!H.visible) { requestAnimationFrame(autoplay); return; }
+      if (!autoAt && H.liveAt) autoAt = Math.max(now, H.liveAt + 1800) - autoFrom * 3000;
+      if (autoAt && now > autoAt) {
+        var t = (now - autoAt) / 1000, per = 3;
         var seg = Math.floor(t / per) % (LAST + 1), f = (t % per) / per;
         var e = smooth((f - 0.6) / 0.4);
         H.m = seg < LAST ? seg + e : LAST - LAST * e;
         setStage(seg < LAST ? (e > 0.5 ? seg + 1 : seg) : (e > 0.5 ? 0 : LAST));
       }
       requestAnimationFrame(autoplay);
-    })(performance.now());
   }
+  if (!calm) startAuto(0);
+
+  /* ---- keep the email address on one line ---- */
+  var mail = $(".mail");
+  function fitMail() {
+    if (!mail) return;
+    mail.style.fontSize = "";
+    var room = mail.parentElement.clientWidth, need = mail.scrollWidth;
+    if (need > room) mail.style.fontSize = (parseFloat(getComputedStyle(mail).fontSize) * room / need * 0.98).toFixed(2) + "px";
+  }
+  fitMail();
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fitMail);
+  if (mail && "ResizeObserver" in W) new ResizeObserver(function () { requestAnimationFrame(fitMail); }).observe(mail.parentElement);
+  else addEventListener("resize", fitMail, { passive: true });
 
   /* ---- counters ---- */
   if (!calm && "IntersectionObserver" in W) {
