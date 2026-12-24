@@ -583,3 +583,6 @@ main b,main em,.h2 em{white-space:nowrap}
 main b.wr{white-space:normal}
 .nw{white-space:nowrap}
 @media (min-width:760px){.grid>.pc:last-child:nth-child(odd){grid-column:1/-1}.grid>.pc:last-child:nth-child(odd)>a{flex-direction:row}.grid>.pc:last-child:nth-child(odd) .pc-img{flex:0 0 calc(50% - 8px);border-bottom:0;border-right:1px solid var(--line)}.grid>.pc:last-child:nth-child(odd) .pc-b{justify-content:center}}
+.case-k .when{margin-left:auto;font:500 .78rem/1 var(--mono);color:var(--muted);white-space:nowrap}
+.pc-s{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem .8rem}
+.pc-s .when{white-space:nowrap}
