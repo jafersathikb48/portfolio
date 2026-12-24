@@ -260,33 +260,32 @@
       </div>
     </article>
 
-    <article class="case" id="case-aegis" tabindex="-1" style="--c:#10b981;--c2:#4f46e5;--ct:#047857;--tint:#e8fbf3">
+    <article class="case" id="case-srag" tabindex="-1" style="--c:#10b981;--c2:#4f46e5;--ct:#047857;--tint:#e8fbf3">
       <div class="case-copy" data-rise>
-        <p class="case-k"><span class="case-i">03</span><span class="tag">AI · Security · RAG</span><span class="when">Jan – Feb 2026</span></p>
-        <h3 class="h3 case-t">AegisRAG</h3>
-        <p class="case-v">Lets people ask questions about sensitive files without the files ever leaving their machine.</p>
-        <p class="case-p">Local document Q&amp;A: personal data is redacted before indexing, and every answer shows the passages it came from.</p>
-        <p class="case-big"><b><span data-count="0">0</span> cloud calls</b><span>to answer a question: local models only, and outbound Python connections are blocked and logged while answering</span></p>
+        <p class="case-k"><span class="case-i">03</span><span class="tag">AI · Security · RAG</span><span class="when">Jul – Nov 2026</span></p>
+        <h3 class="h3 case-t">Secure RAG</h3>
+        <p class="case-v">Answers questions about your documents, and checks what the vector database sends back before using it.</p>
+        <p class="case-p">Text is encrypted before it is stored, and every chunk is tied to a Merkle proof, so a changed or missing chunk stops the answer.</p>
+        <p class="case-big"><b>1.7 ms</b><span>to check 22 retrieved chunks (median): proofs, index coverage and decryption</span></p>
         <ul class="pts">
-          <li>Ingests text, PDF, images (OCR) and video (frame OCR and transcript).</li>
-          <li>Redacts 7 kinds of personal data, including Luhn-checked cards, Aadhaar and PAN, and screens uploads for prompt injection.</li>
-          <li>An HMAC-chained audit log that shows tampering.</li>
+          <li>Refuses changed, copied, forged or outdated chunks, tested with attack scripts against the running app.</li>
+          <li>Catches one missing chunk out of 364, using counts the app keeps itself.</li>
+          <li>Each organization reads only its own documents, with sign-in and admin approval.</li>
         </ul>
-        <p class="chips"><span>Python</span><span>FastAPI</span><span>sentence-transformers</span><span>Transformers</span><span>faster-whisper</span></p>
-        <p class="lnk"><a href="https://github.com/jafersathikb48/aegis-rag" rel="noopener">See the code<svg class="ico-a" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        <p class="chips"><span>Python</span><span>FastAPI</span><span>Qdrant</span><span>AES-256-GCM</span><span>Merkle proofs</span></p>
       </div>
       <div class="case-vis tilt">
-        <figure class="frame"><span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/work/aegis-rag-640.webp" srcset="assets/work/aegis-rag-640.webp 640w, assets/work/aegis-rag-1200.webp 1200w" sizes="(min-width: 1100px) 600px, (min-width: 760px) 52vw, calc(100vw - 3rem)" width="1200" height="675" loading="lazy" decoding="async" alt="AegisRAG answering a question with source passages and confidence scores"></figure>
-        <figure class="arch" aria-label="Flow: files are redacted, indexed locally, retrieved and answered with sources, with every step written to an audit log">
+        <figure class="frame"><span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/work/secure-rag-640.webp" srcset="assets/work/secure-rag-640.webp 640w, assets/work/secure-rag-1200.webp 1200w" sizes="(min-width: 1100px) 600px, (min-width: 760px) 52vw, calc(100vw - 3rem)" width="1200" height="675" loading="lazy" decoding="async" alt="Secure RAG answering a question, with the five checks shown under the answer"></figure>
+        <figure class="arch" aria-label="Flow: files are encrypted, stored in Qdrant with proofs, checked after search and then answered, using roots the app keeps itself">
           <svg viewBox="0 0 600 190" role="img" aria-hidden="true">
-            <g class="a-paths"><path d="M96 80H130"/><path d="M226 80H260"/><path d="M356 80H390"/><path d="M486 80H514"/><path d="M308 103V140"/></g>
+            <g class="a-paths"><path d="M96 80H130"/><path d="M226 80H260"/><path d="M356 80H390"/><path d="M486 80H514"/><path d="M438 103V140"/></g>
             <g class="a-flow"><path d="M96 80H130"/><path d="M226 80H260"/><path d="M356 80H390"/><path d="M486 80H514"/></g>
-            <g class="a-node"><rect x="10" y="57" width="86" height="46" rx="12"/><text x="53" y="77">Files</text><text x="53" y="93" class="s">PDF · OCR · video</text></g>
-            <g class="a-node a-hot"><rect x="130" y="57" width="96" height="46" rx="12"/><text x="178" y="77">Redact PII</text><text x="178" y="93" class="s">7 kinds</text></g>
-            <g class="a-node"><rect x="260" y="57" width="96" height="46" rx="12"/><text x="308" y="77">Local index</text><text x="308" y="93" class="s">embeddings</text></g>
-            <g class="a-node"><rect x="390" y="57" width="96" height="46" rx="12"/><text x="438" y="77">Retrieve</text><text x="438" y="93" class="s">no network</text></g>
-            <g class="a-node"><rect x="514" y="57" width="76" height="46" rx="12"/><text x="552" y="77">Answer</text><text x="552" y="93" class="s">+ sources</text></g>
-            <g class="a-tag"><rect x="248" y="140" width="120" height="26" rx="13"/><text x="308" y="157">HMAC audit log</text></g>
+            <g class="a-node"><rect x="10" y="57" width="86" height="46" rx="12"/><text x="53" y="77">Files</text><text x="53" y="93" class="s">PDF · text</text></g>
+            <g class="a-node"><rect x="130" y="57" width="96" height="46" rx="12"/><text x="178" y="77">Encrypt</text><text x="178" y="93" class="s">+ Merkle proof</text></g>
+            <g class="a-node"><rect x="260" y="57" width="96" height="46" rx="12"/><text x="308" y="77">Qdrant</text><text x="308" y="93" class="s">ciphertext</text></g>
+            <g class="a-node a-hot"><rect x="390" y="57" width="96" height="46" rx="12"/><text x="438" y="77">Check</text><text x="438" y="93" class="s">every chunk</text></g>
+            <g class="a-node"><rect x="514" y="57" width="76" height="46" rx="12"/><text x="552" y="77">Answer</text><text x="552" y="93" class="s">grounded</text></g>
+            <g class="a-tag"><rect x="378" y="140" width="120" height="26" rx="13"/><text x="438" y="157">Saved roots</text></g>
             <circle class="a-dot" r="4"><animateMotion dur="3s" repeatCount="indefinite" path="M96 80H130M226 80H260M356 80H390M486 80H514"/></circle>
           </svg>
         </figure>
@@ -383,7 +382,7 @@
     </header>
     <ul class="skills">
       <li class="sk" data-rise style="--c:#4f46e5"><svg class="ico draw"><use href="#i-code"/></svg><h3>Languages</h3><p class="chips"><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>PHP</span><span>SQL</span></p><p class="sk-u">Across all eleven projects</p></li>
-      <li class="sk" data-rise style="--c:#06b6d4"><svg class="ico draw"><use href="#i-server"/></svg><h3>Backend &amp; web</h3><p class="chips"><span>FastAPI</span><span>Node.js</span><span>Next.js</span><span>React</span><span>Laravel</span></p><p class="sk-u">DAWE · Yutira · Forge · AegisRAG</p></li>
+      <li class="sk" data-rise style="--c:#06b6d4"><svg class="ico draw"><use href="#i-server"/></svg><h3>Backend &amp; web</h3><p class="chips"><span>FastAPI</span><span>Node.js</span><span>Next.js</span><span>React</span><span>Laravel</span></p><p class="sk-u">DAWE · Yutira · Forge · Secure RAG</p></li>
       <li class="sk" data-rise style="--c:#10b981"><svg class="ico draw"><use href="#i-chart"/></svg><h3>Data &amp; ML</h3><p class="chips"><span>pandas</span><span>scikit-learn</span><span>LightGBM</span><span>statsmodels</span><span>PyTorch</span><span>MLflow</span></p><p class="sk-u">Forecasting copilot · driving agent</p></li>
       <li class="sk" data-rise style="--c:#ec4899"><svg class="ico draw"><use href="#i-db"/></svg><h3>Databases</h3><p class="chips"><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>SQLite</span></p><p class="sk-u">DAWE · Forge · Yutira · Sentinel</p></li>
       <li class="sk" data-rise style="--c:#ff6b35"><svg class="ico draw"><use href="#i-check"/></svg><h3>Testing</h3><p class="chips"><span>pytest</span><span>Playwright</span><span>Selenium</span><span>Vitest</span><span>PHPUnit</span></p><p class="sk-u">QA platform · Yutira · Forge</p></li>
